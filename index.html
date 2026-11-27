@@ -4,9 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b5cff">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
-<meta name="referrer" content="no-referrer">
-<title>TwoSix 5.1</title>
+<title>TwoSix 3.0</title>
 <link rel="stylesheet" href="styles.css">
 
 <link rel="manifest" href="manifest.webmanifest">
@@ -14,12 +12,17 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TwoSix">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.svg">
 </head>
 <body>
 <div id="boot" class="boot">
-  <div class="brand-lockup brand-lockup-logo3">
-    <img class="brand-logo-full" src="assets/brand/twosix-logo-full.png" alt="TwoSix 5.1">
+  <div class="brand-lockup">
+    <svg class="logo xl" viewBox="0 0 120 120" aria-label="TwoSix">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#18d5ff"/><stop offset=".55" stop-color="#0b5cff"/><stop offset="1" stop-color="#7957ff"/></linearGradient></defs>
+      <path d="M18 26c0-6 5-11 11-11h54c8 0 12 9 7 15L52 72H34c-8 0-12-9-7-15l25-31H29z" fill="url(#lg)"/>
+      <path d="M68 49h20c8 0 13 8 9 15L77 98c-3 5-8 7-13 7H35c-8 0-12-9-7-15l14-18h22L53 86h13l16-27H68z" fill="#eef7ff"/>
+    </svg>
+    <div><h1>TwoSix</h1><p>3.0</p></div>
   </div>
   <div id="bootText" class="boot-text">Verificando o ambiente portátil...</div>
   <div class="progress"><span id="bootBar"></span></div>
@@ -28,17 +31,16 @@
 <section id="setup" class="setup hidden">
   <div class="setup-card">
     <div class="setup-brand">
-      <img class="logo logo3" src="assets/brand/twosix-mark.png" alt="TwoSix">
-      <div><b>TwoSix 5.1</b><small>Primeira inicialização</small></div>
+      <svg class="logo" viewBox="0 0 120 120"><path d="M18 26c0-6 5-11 11-11h54c8 0 12 9 7 15L52 72H34c-8 0-12-9-7-15l25-31H29z" fill="#0b5cff"/><path d="M68 49h20c8 0 13 8 9 15L77 98c-3 5-8 7-13 7H35c-8 0-12-9-7-15l14-18h22L53 86h13l16-27H68z" fill="#edf7ff"/></svg>
+      <div><b>TwoSix 3.0</b><small>Primeira inicialização</small></div>
     </div>
     <div id="setupPage1" class="setup-page">
-      <h2>Bem-vindo ao TwoSix 5.1</h2>
+      <h2>Bem-vindo ao TwoSix 3.0</h2>
       <p>Seu ambiente de produtividade será executado no navegador, a partir do pendrive.</p>
       <button class="primary" id="setupNext">Começar</button>
     </div>
     <div id="setupPage2" class="setup-page hidden">
       <h2>Personalize seu ambiente</h2>
-      <div id="setupScrollHint" class="setup-scroll-hint">Deslize a tela para baixo para ver todas as opções e concluir.</div>
       <label>Nome de exibição<input id="setupName" maxlength="40" placeholder="Usuário"></label>
       <div class="themes">
         <button data-theme="dark" class="theme-card selected"><span class="theme dark"></span>Escuro</button>
@@ -59,20 +61,14 @@
         <label class="random-wall"><input id="setupRandomWall" type="checkbox"> Escolher uma das 5 aparências aleatoriamente a cada abertura</label>
       </div>
 
-      <div class="legal-accept-box"><div><button type="button" id="setupTermsBtn">Termos de Uso</button> <button type="button" id="setupPrivacyBtn">Política de Privacidade</button></div><label><input id="setupLegalAccept" type="checkbox"> Li e aceito os Termos de Uso e declaro ciência da Política de Privacidade.</label></div>
       <div class="actions"><button id="setupBack">Voltar</button><button id="setupFinish" class="primary">Concluir</button></div>
     </div>
   </div>
 </section>
 
-
-<section id="legalGate" class="setup hidden">
- <div class="setup-card legal-gate-card"><div class="setup-brand"><img class="logo logo3" src="assets/brand/twosix-mark.png" alt="TwoSix"><div><b>TwoSix 5.1</b><small>Atualização jurídica e de privacidade</small></div></div><div class="setup-page"><h2>Termos e Privacidade atualizados</h2><p>Para continuar usando esta versão, consulte os documentos vigentes e registre seu aceite.</p><p><button id="legalGateTerms">Ler Termos</button> <button id="legalGatePrivacy">Ler Privacidade</button></p><label><input id="legalGateAccept" type="checkbox"> Li e aceito os Termos de Uso e declaro ciência da Política de Privacidade.</label><div class="actions"><button id="legalGateFinish" class="primary">Continuar</button></div></div></div>
-</section>
-<section id="legalViewer" class="setup hidden"><div class="setup-card legal-viewer-card"><div class="setup-page"><h2 id="legalViewerTitle">Documento</h2><div id="legalViewerBody" class="legal-document"></div><div class="actions"><button id="legalViewerClose" class="primary">Fechar</button></div></div></div></section>
 <section id="lock" class="lock hidden">
   <div class="lock-card">
-    <img class="logo big logo3" src="assets/brand/twosix-mark.png" alt="TwoSix">
+    <svg class="logo big" viewBox="0 0 120 120"><path d="M18 26c0-6 5-11 11-11h54c8 0 12 9 7 15L52 72H34c-8 0-12-9-7-15l25-31H29z" fill="#0b5cff"/><path d="M68 49h20c8 0 13 8 9 15L77 98c-3 5-8 7-13 7H35c-8 0-12-9-7-15l14-18h22L53 86h13l16-27H68z" fill="#edf7ff"/></svg>
     <div id="lockClock" class="lock-clock"></div>
     <div id="lockUser">Usuário</div>
     <input id="lockPin" class="lock-input hidden" type="password" inputmode="numeric" placeholder="PIN">
@@ -83,14 +79,16 @@
 
 <div id="desktop" class="desktop hidden">
   <header class="topbar">
-    <div class="top-brand"><img class="logo sm logo3" src="assets/brand/twosix-mark.png" alt="TwoSix"><b>TwoSix</b><small>5.1</small></div>
+    <div class="top-brand"><svg class="logo sm" viewBox="0 0 120 120"><path d="M18 26c0-6 5-11 11-11h54c8 0 12 9 7 15L52 72H34c-8 0-12-9-7-15l25-31H29z" fill="#0b5cff"/><path d="M68 49h20c8 0 13 8 9 15L77 98c-3 5-8 7-13 7H35c-8 0-12-9-7-15l14-18h22L53 86h13l16-27H68z" fill="#edf7ff"/></svg><b>TwoSix</b><small>3.0</small></div>
     <div id="storageStatus" class="status">● verificando armazenamento...</div>
     <div id="clock"></div>
   </header>
 
   <main id="desktopArea" class="desktop-area">
     <button class="desktop-icon" data-app="files"><span>💽</span><b>Drive</b></button>
-    <button class="desktop-icon" data-app="litework"><span>🧰</span><b>LiteWorkSuite</b></button>
+    <button class="desktop-icon" data-app="writer"><span>📝</span><b>Writer</b></button>
+    <button class="desktop-icon" data-app="calc"><span>📊</span><b>Calc</b></button>
+    <button class="desktop-icon" data-app="slides"><span>📽️</span><b>Slides</b></button>
     <button class="desktop-icon" data-app="notes"><span>🗒️</span><b>Notas</b></button>
     <button class="desktop-icon" data-app="calculator"><span>🧮</span><b>Calculadora</b></button>
     <button class="desktop-icon" data-app="calendar"><span>📅</span><b>Calendário</b></button>
@@ -101,14 +99,13 @@
     <button class="desktop-icon" data-app="recorder"><span>🎙️</span><b>Gravador</b></button>
     <button class="desktop-icon" data-app="system"><span>📟</span><b>Sistema</b></button>
     <button class="desktop-icon" data-app="network"><span>🌐</span><b>Rede</b></button>
-    <button class="desktop-icon" data-app="remote"><span>🖥️</span><b>Native Remote</b></button>
+    <button class="desktop-icon" data-app="remote"><span>🖥️</span><b>Remote</b></button>
     <button class="desktop-icon" data-app="backup"><span>💾</span><b>Backup</b></button>
     <button class="desktop-icon" data-app="settings"><span>⚙️</span><b>Ajustes</b></button>
-    <button class="desktop-icon" data-app="legal"><span>📜</span><b>Legal</b></button>
   </main>
 
   <section id="startMenu" class="start-menu hidden">
-    <div class="start-head"><div><strong id="startUser">Usuário</strong><small>TwoSix 5.1</small></div><button id="powerBtn" title="Encerrar">⏻</button></div>
+    <div class="start-head"><div><strong id="startUser">Usuário</strong><small>TwoSix 3.0</small></div><button id="powerBtn" title="Encerrar">⏻</button></div>
     <input id="searchApps" class="search" placeholder="Pesquisar aplicativos...">
     <div id="appGrid" class="app-grid"></div>
     <div class="start-bottom"><button id="lockBtn">🔒 Bloquear</button><button data-app-open="about">ℹ️ Sobre</button></div>
@@ -130,14 +127,14 @@
 
   <nav id="mobileNav" class="mobile-nav">
     <button data-mobile-app="files"><span>💽</span><small>Drive</small></button>
-    <button data-mobile-app="litework"><span>🧰</span><small>LiteWork</small></button>
-    <button data-mobile-app="remote"><span>🖥️</span><small>Native</small></button>
+    <button data-mobile-app="writer"><span>📝</span><small>Writer</small></button>
+    <button data-mobile-app="remote"><span>🖥️</span><small>Remote</small></button>
     <button id="mobileAppsBtn"><span>▦</span><small>Apps</small></button>
     <button data-mobile-app="settings"><span>⚙️</span><small>Ajustes</small></button>
   </nav>
 
   <footer class="taskbar">
-    <button id="startBtn" class="task-logo"><img class="task-logo-img" src="assets/brand/twosix-mark.png" alt="TwoSix"></button>
+    <button id="startBtn" class="task-logo"><svg viewBox="0 0 120 120"><path d="M18 26c0-6 5-11 11-11h54c8 0 12 9 7 15L52 72H34c-8 0-12-9-7-15l25-31H29z" fill="currentColor"/><path d="M68 49h20c8 0 13 8 9 15L77 98c-3 5-8 7-13 7H35c-8 0-12-9-7-15l14-18h22L53 86h13l16-27H68z" fill="#fff"/></svg></button>
     <button id="taskSearch" class="task-search">⌕ <span>Pesquisar</span></button>
     <div id="taskApps" class="task-apps"></div>
     <button id="trayBtn" class="tray-btn">🌐 🔊 🔋</button>

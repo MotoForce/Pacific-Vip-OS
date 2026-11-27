@@ -32,7 +32,7 @@ body.wall-abstract .desktop{background-image:url("data:image/svg+xml;base64,PHN2
 body.wall-light .desktop-icon b{color:#13243a;text-shadow:0 1px 2px #fff}
 @media(max-width:900px){.wallpaper-options{grid-template-columns:repeat(2,1fr)}}
 
-/* TwoSix 4.1 */
+/* TwoSix 3.0 */
 .mobile-nav{display:none}
 @media(max-width:720px){
   html,body{overscroll-behavior:none}
@@ -61,7 +61,7 @@ body.wall-light .desktop-icon b{color:#13243a;text-shadow:0 1px 2px #fff}
   .app-grid{grid-template-columns:1fr 1fr}
 }
 
-/* TwoSix 4.1 - Drive + OS utilities */
+/* TwoSix 3.0 - Drive + OS utilities */
 .mobile-nav{grid-template-columns:repeat(5,1fr)!important}
 .drive-shell{height:100%;display:grid;grid-template-rows:auto auto 1fr}
 .drive-toolbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:9px;background:#0e1a2b;border-bottom:1px solid var(--line)}
@@ -89,7 +89,7 @@ body.wall-light .desktop-icon b{color:#13243a;text-shadow:0 1px 2px #fff}
  .sys-kv{grid-template-columns:110px 1fr}
 }
 
-/* TwoSix 4.1 - Copyright */
+/* TwoSix 3.0 - Copyright */
 .twosix-copyright{
   position:fixed;
   right:12px;
@@ -107,210 +107,3 @@ body.wall-light .desktop-icon b{color:#13243a;text-shadow:0 1px 2px #fff}
 @media(max-width:720px){
   .twosix-copyright{bottom:72px;right:8px;font-size:9px;padding:4px 7px}
 }
-
-/* =========================================================
-   TwoSix 4.1 - Correção do primeiro acesso em telas móveis
-   ========================================================= */
-
-/* O body geral continua como desktop, mas as telas modais
-   de setup/lock/boot podem rolar quando excedem a viewport. */
-.setup{
-  overflow-y:auto !important;
-  overflow-x:hidden !important;
-  overscroll-behavior:contain;
-  -webkit-overflow-scrolling:touch;
-  align-items:start !important;
-  justify-items:center !important;
-  padding:
-    max(16px, env(safe-area-inset-top))
-    max(10px, env(safe-area-inset-right))
-    max(28px, env(safe-area-inset-bottom))
-    max(10px, env(safe-area-inset-left));
-}
-
-.setup-card{
-  width:min(720px, 100%) !important;
-  max-height:none !important;
-  margin:0 auto !important;
-  overflow:visible !important;
-}
-
-.setup-page{
-  overflow:visible !important;
-}
-
-.setup-page .actions{
-  position:sticky;
-  bottom:0;
-  z-index:8;
-  gap:10px;
-  padding:12px 0 max(6px, env(safe-area-inset-bottom));
-  margin-top:14px;
-  background:linear-gradient(
-    to bottom,
-    rgba(11,23,40,0),
-    rgba(11,23,40,.96) 24%,
-    rgba(11,23,40,.99)
-  );
-}
-
-.setup-page .actions button{
-  min-height:46px;
-  flex:1;
-}
-
-.wallpaper-setup{
-  margin-bottom:6px;
-}
-
-/* O usuário deve conseguir alcançar qualquer opção no primeiro acesso,
-   inclusive em landscape e celulares com teclado virtual aberto. */
-@media (max-width:720px), (max-height:720px){
-  .setup:not(.hidden){
-    display:block !important;
-  }
-
-  .setup-card{
-    border-radius:18px !important;
-    padding:18px 14px !important;
-  }
-
-  .setup-page{
-    padding:18px 0 8px !important;
-  }
-
-  .setup-page h2{
-    font-size:25px !important;
-  }
-
-  .setup-page input{
-    min-height:46px;
-    font-size:16px; /* evita zoom automático no iPhone */
-  }
-
-  .themes{
-    grid-template-columns:repeat(3, minmax(0,1fr)) !important;
-  }
-
-  .theme{
-    height:58px !important;
-  }
-
-  .wallpaper-options{
-    grid-template-columns:repeat(2, minmax(0,1fr)) !important;
-  }
-
-  .wall-card{
-    min-width:0;
-  }
-
-  .wall-card img{
-    min-height:64px;
-  }
-}
-
-@media (max-width:390px){
-  .themes{
-    grid-template-columns:1fr !important;
-  }
-
-  .theme{
-    height:46px !important;
-  }
-
-  .wallpaper-options{
-    grid-template-columns:1fr 1fr !important;
-  }
-}
-
-.setup-scroll-hint{
-  display:none;
-  font-size:12px;
-  color:var(--muted);
-  margin:-4px 0 12px;
-}
-@media(max-width:720px), (max-height:720px){
-  .setup-scroll-hint{display:block}
-}
-
-/* =========================================================
-   TwoSix 4.1 - Correção definitiva de saída do Setup
-   ========================================================= */
-
-/* A classe hidden precisa prevalecer inclusive no mobile. */
-.setup.hidden,
-#setup.hidden{
-  display:none !important;
-  visibility:hidden !important;
-  pointer-events:none !important;
-}
-
-/* Só transforma o setup visível em bloco rolável. */
-@media (max-width:720px), (max-height:720px){
-  .setup:not(.hidden){
-    display:block !important;
-  }
-}
-
-/* =========================================================
-   TwoSix 4.1 - Identidade visual Logo 3
-   ========================================================= */
-.logo3{
-  object-fit:contain;
-  height:auto;
-  filter:drop-shadow(0 5px 12px rgba(0,91,255,.22));
-}
-.brand-lockup-logo3{
-  justify-content:center;
-}
-.brand-logo-full{
-  width:min(360px,72vw);
-  height:auto;
-  display:block;
-  filter:drop-shadow(0 18px 34px rgba(0,91,255,.28));
-}
-.setup-brand .logo3{
-  width:56px;
-  max-height:56px;
-}
-.lock-card .logo3{
-  width:92px;
-  max-height:92px;
-}
-.top-brand .logo3{
-  width:31px;
-  max-height:31px;
-}
-.task-logo-img{
-  width:30px;
-  height:30px;
-  object-fit:contain;
-  display:block;
-}
-.task-logo{
-  overflow:hidden;
-}
-@media(max-width:720px){
-  .brand-logo-full{width:min(300px,82vw)}
-  .setup-brand .logo3{width:48px;max-height:48px}
-}
-
-.buttonish{display:inline-block;padding:9px 12px;border-radius:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600}
-
-/* TwoSix 4.1 Security & Compliance */
-.legal-accept-box{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:14px;background:rgba(10,28,49,.5)}
-.legal-accept-box label{display:block;margin-top:10px}.legal-accept-box input,.legal-gate-card input{width:auto;margin-right:7px}.legal-viewer-card{max-width:880px!important}.legal-document{max-height:62vh;overflow:auto;padding:12px;border:1px solid var(--line);border-radius:12px;background:rgba(4,13,24,.55);line-height:1.55}.legal-document h3{margin:16px 0 6px}.legal-document p{margin:7px 0}#legalViewer{z-index:30000!important}#legalGate{z-index:29000!important}
-
-
-/* TwoSix 4.2 — LiteWorkSuite Web integrado */
-.litework-host{height:100%;min-height:0;display:grid;grid-template-rows:auto 1fr;background:#08101d}
-.litework-toolbar{display:flex;gap:8px;flex-wrap:wrap;padding:8px;border-bottom:1px solid var(--line);background:#0e1828}
-.litework-frame-wrap{min-height:0;height:100%}
-.litework-frame{display:block;width:100%;height:100%;min-height:540px;border:0;background:#0b1020}
-@media(max-width:720px){.litework-frame{min-height:calc(100vh - 115px)}.litework-toolbar{padding:6px}}
-
-/* TwoSix 5.1 — LiteWorkSuite Web primary */
-.litework-toolbar>b{align-self:center;margin-right:auto}
-.litework-legacy{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;padding:5px 8px}
-.litework-legacy summary{cursor:pointer;white-space:nowrap}
-.litework-legacy .buttonish{margin-top:6px}
