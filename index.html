@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#1e6fff">
 <meta name="author" content="Nailson Lima">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' https://esm.sh https://*.supabase.co; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https: wss: https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://ipapi.co https://api.openai.com https://api.groq.com https://generativelanguage.googleapis.com">
-<title>Pacific VIP OS 7.0 · © 2026 Nailson Lima</title>
+<title>Pacific VIP OS 7.1 · © 2026 Nailson Lima</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Ccircle cx='128' cy='128' r='120' fill='%230a2540'/%3E%3Cpath d='M88 74 L104 40 L118 66 L138 66 L152 40 L168 74 L162 82 L94 82 Z' fill='%23ffd700'/%3E%3Cpath d='M78 92 L78 200 L108 200 L108 176 L78 176 Z' fill='%231e6fff'/%3E%3Cpath d='M78 92 C78 92 108 92 148 92 C182 92 198 118 198 138 C198 158 182 176 148 176 L108 176 L108 152 C130 152 152 152 158 138 C162 128 158 116 148 114 C132 111 108 112 108 112 L108 92 Z' fill='%231e6fff'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -470,7 +470,7 @@ input:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--glow)}
 
 <section id="legalGate" class="legal-gate hidden">
 <div class="card">
-<div class="brand"><div class="mark" id="legalLogo"></div><div><b>Pacific VIP OS 7.0</b><small>Termos e Privacidade</small></div></div>
+<div class="brand"><div class="mark" id="legalLogo"></div><div><b>Pacific VIP OS 7.1</b><small>Termos e Privacidade</small></div></div>
 <h2>Aceite obrigatório</h2>
 <p>Antes de usar, leia e aceite os documentos legais.</p>
 <div class="legal-buttons"><button id="btnTerms">📄 Termos</button><button id="btnPrivacy">🔒 Privacidade</button></div>
@@ -483,7 +483,7 @@ input:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--glow)}
 
 <section id="setup" class="setup hidden">
 <div class="card">
-<div class="brand"><div class="mark" id="setupLogo"></div><div><b>Pacific VIP OS 7.0</b><small>Configuração inicial</small></div></div>
+<div class="brand"><div class="mark" id="setupLogo"></div><div><b>Pacific VIP OS 7.1</b><small>Configuração inicial</small></div></div>
 <div id="setupP1">
 <h2>Bem-vindo</h2>
 <p>Sistema operacional web com <strong>IA com voz</strong>, Command Palette, Kanban, cofre de senhas e mais.</p>
@@ -531,10 +531,10 @@ input:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--glow)}
 <div id="boot" class="boot">
 <div class="boot-mark" id="bootLogo"></div>
 <div class="boot-title">Pacific VIP OS</div>
-<div class="boot-ed">v7.0 · Advanced</div>
+<div class="boot-ed">v7.1 · Operational</div>
 <div class="boot-text" id="bootText">Inicializando...</div>
 <div class="progress"><span id="bootBar"></span></div>
-<div class="boot-hint"><span>v7.0.0</span><span>·</span><span>Voice AI</span><span>·</span><span>Command</span><span>·</span><b>© Nailson Lima</b></div>
+<div class="boot-hint"><span>v7.1.0</span><span>·</span><span>Voice AI</span><span>·</span><span>Command</span><span>·</span><b>© Nailson Lima</b></div>
 </div>
 
 <div id="desktop" class="desktop hidden">
@@ -552,7 +552,7 @@ input:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--glow)}
 <main id="desktopArea" class="desktop-area"></main>
 <div class="widgets" id="widgets"></div>
 <section id="startMenu" class="start-menu hidden">
-<div class="start-head"><div><strong id="startUser">Usuário</strong><small>Pacific VIP OS 7.0</small></div><button id="powerBtn">⏻</button></div>
+<div class="start-head"><div><strong id="startUser">Usuário</strong><small>Pacific VIP OS 7.1</small></div><button id="powerBtn">⏻</button></div>
 <input id="searchApps" class="search" placeholder="Pesquisar...  (⌘K)">
 <div id="appGrid" class="app-grid"></div>
 <div class="start-bottom">
@@ -627,21 +627,21 @@ input:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--glow)}
 <script>
 "use strict";
 /* ============================================================
-   Pacific VIP OS 7.0 · © 2026 Nailson Lima
-   Arquivo único · v7.0.0 Advanced · Validado
+   Pacific VIP OS 7.1 · © 2026 Nailson Lima
+   Arquivo único · v7.1.0 · Revisão operacional
    ============================================================ */
 
 // ═══════════════════════════════════════════════════════════
 //   ⚙️ CONFIGURAÇÃO DO SUPABASE
 //   Cole aqui a URL e a Publishable Key (ou anon key) do seu projeto
 // ═══════════════════════════════════════════════════════════
-const SUPABASE_URL = 'https://seu-projeto.supabase.co';  // <-- COLE AQUI
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...'; // <-- COLE AQUI
+const SUPABASE_URL = ''; // Configure em Ajustes → Cloud
+const SUPABASE_KEY = ''; // Use somente a publishable/anon key; nunca service_role
 // ═══════════════════════════════════════════════════════════
 
 const AUTHOR = 'Nailson Lima';
-const PRODUCT = 'Pacific VIP OS 7.0';
-const LEGAL_VERSION = '1.0';
+const PRODUCT = 'Pacific VIP OS 7.1';
+const LEGAL_VERSION = '1.1';
 
 // ---------- HELPERS ----------
 const $ = (s,r=document) => r.querySelector(s);
@@ -820,9 +820,29 @@ function applyWallpaper(wp){
 
 // 8. CRYPTO
 const Crypto = {
-  async deriveKey(pin){ const enc = new TextEncoder(); const base = await crypto.subtle.importKey('raw', enc.encode(pin||'default'), 'PBKDF2', false, ['deriveKey']); return crypto.subtle.deriveKey({name:'PBKDF2', salt: enc.encode('pacific'), iterations:100000, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']); },
-  async encrypt(pt, pin){ if(!crypto.subtle) return pt; try{ const key = await this.deriveKey(pin); const iv = crypto.getRandomValues(new Uint8Array(12)); const ct = await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, new TextEncoder().encode(pt)); const buf = new Uint8Array(iv.length + ct.byteLength); buf.set(iv,0); buf.set(new Uint8Array(ct), iv.length); return 'ENC:'+btoa(String.fromCharCode(...buf)); }catch{ return pt; } },
-  async decrypt(ct, pin){ if(!ct || !ct.startsWith('ENC:')) return ct; try{ const buf = Uint8Array.from(atob(ct.slice(4)), c=>c.charCodeAt(0)); const iv = buf.slice(0,12), ct2 = buf.slice(12); const key = await this.deriveKey(pin); return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM', iv}, key, ct2)); }catch{ return ct; } }
+  async deriveKey(pin, salt, iterations=310000){
+    if(!globalThis.crypto?.subtle) throw new Error('WebCrypto indisponível: use HTTPS ou localhost.');
+    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']);
+    return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  },
+  async encrypt(pt,pin){
+    if(!pin) throw new Error('PIN necessário para criptografar.');
+    const salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12));
+    const key=await this.deriveKey(pin,salt,310000);
+    const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(pt));
+    const buf=new Uint8Array(28+ct.byteLength); buf.set(salt,0); buf.set(iv,16); buf.set(new Uint8Array(ct),28);
+    return 'ENC2:'+btoa(String.fromCharCode(...buf));
+  },
+  async decrypt(value,pin){
+    if(!value) return value;
+    if(!value.startsWith('ENC:')&&!value.startsWith('ENC2:')) return value; // registros antigos sem criptografia
+    if(!globalThis.crypto?.subtle) throw new Error('WebCrypto indisponível; não é seguro revelar o cofre.');
+    const modern=value.startsWith('ENC2:'), buf=Uint8Array.from(atob(value.slice(modern?5:4)),c=>c.charCodeAt(0));
+    const salt=modern?buf.slice(0,16):new TextEncoder().encode('pacific');
+    const iv=modern?buf.slice(16,28):buf.slice(0,12), data=modern?buf.slice(28):buf.slice(12);
+    const key=await this.deriveKey(pin,salt,modern?310000:100000);
+    return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv},key,data));
+  }
 };
 
 // 9. LEGAL
@@ -886,7 +906,7 @@ const Weather = {
 const Cloud = {
   client:null, url: store.get('cloudUrl','') || SUPABASE_URL, key: store.get('cloudKey','') || SUPABASE_KEY,
   user:null, profile:null, channel:null, ready:false,
-  isConfigured(){ return !!(this.url && this.key && this.url !== 'https://seu-projeto.supabase.co'); },
+  isConfigured(){ try{ const u=new URL(this.url); return u.protocol==='https:' && u.hostname.endsWith('.supabase.co') && !!this.key && this.key.length>30 && !this.key.includes('...'); }catch{return false;} },
   isAuthenticated(){ return !!this.user; },
   async init(){
     if(!this.isConfigured()) return false;
@@ -969,6 +989,41 @@ const Cloud = {
   async syncTasks(){ if(!this.user) throw new Error('Login necessário'); const tasks = await DB.getAll('tasks'); if(!tasks.length) return 0; const rows = tasks.map(t => ({id: t.id, user_id: this.user.id, text: t.text||'', done: !!t.done})); const { error } = await this.client.from('tasks').upsert(rows, {onConflict: 'id'}); if(error) throw error; return tasks.length; }
 };
 
+function openCloudConfig(){
+  const content = el('div',{});
+  const url = el('input',{type:'text',value:Cloud.url||'',placeholder:'https://seu-projeto.supabase.co',autocomplete:'off'});
+  const key = el('input',{type:'password',value:Cloud.key||'',placeholder:'Publishable key / anon key',autocomplete:'new-password'});
+  const note = el('p',{style:'font-size:11px;margin-top:8px'},'Use somente a publishable/anon key. Nunca use service_role. A chave anon é pública por definição, mas a segurança dos dados depende das políticas RLS do Supabase.');
+  const status = el('div',{style:'font-size:11px;min-height:18px;color:var(--dim);margin-top:8px'});
+  content.append(
+    el('div',{class:'field'},el('label',{},'Project URL'),url),
+    el('div',{class:'field'},el('label',{},'Publishable / anon key'),key),
+    note,status
+  );
+  const modal = openModal('☁️ Configurar Supabase',content,[
+    el('button',{class:'btn btn-ghost',onclick:()=>modal.close()},'Cancelar'),
+    el('button',{class:'btn btn-ghost',onclick:async()=>{
+      const u=url.value.trim(), k=key.value.trim();
+      if(!u || !k){status.textContent='Informe URL e chave.';return;}
+      try{
+        const parsed=new URL(u);
+        if(parsed.protocol!=='https:' || !parsed.hostname.endsWith('.supabase.co')) throw new Error('URL deve ser HTTPS do projeto Supabase.');
+      }catch(e){status.textContent=e.message||'URL inválida.';return;}
+      Cloud.url=u; Cloud.key=k; Cloud.client=null; Cloud.ready=false; Cloud.user=null; Cloud.profile=null;
+      store.set('cloudUrl',u); store.set('cloudKey',k);
+      status.textContent='Testando conexão…';
+      const ok=await Cloud.init();
+      if(ok){status.textContent='SDK conectado. Autenticação e tabelas dependem da configuração do projeto.';toast('Supabase inicializado','ok');updateCloudUI();setTimeout(()=>{modal.close();openApp('settings',true);},900);}
+      else {status.textContent='Não foi possível inicializar. Confira URL, chave e conexão.';toast('Falha na conexão Supabase','err');}
+    }},'Salvar e testar'),
+    el('button',{class:'btn btn-danger',onclick:async()=>{
+      if(!confirm('Remover configuração local do Supabase?'))return;
+      if(Cloud.client){try{await Cloud.client.auth.signOut();}catch{}}
+      Cloud.url='';Cloud.key='';Cloud.client=null;Cloud.ready=false;Cloud.user=null;Cloud.profile=null;
+      store.del('cloudUrl');store.del('cloudKey');updateCloudUI();modal.close();openApp('settings',true);
+    }},'Desconectar')
+  ]);
+}
 function updateCloudUI(){
   const txt = $('#cloudTxt');
   if(txt){
@@ -1418,7 +1473,7 @@ function showCtxMenu(x, y, items){
 async function exportData(){
   const data = {};
   for(const s of ['files','notes','tasks','events','kanban','habits','passwords']) data[s] = await DB.getAll(s);
-  data.user = State.user;
+  data.user = {name:State.user.name, theme:State.user.theme, wallpaper:State.user.wallpaper};
   data.exportedAt = new Date().toISOString();
   const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
   const a = document.createElement('a');
@@ -1426,6 +1481,31 @@ async function exportData(){
   a.download = 'pacificvip-backup-' + new Date().toISOString().slice(0,10) + '.json';
   a.click();
   toast('✅ Backup exportado', 'ok');
+}
+
+// Restore JSON backup by merge: validates collections and record IDs; never wipes existing data.
+async function importBackup(file){
+  if(!file) return;
+  const allowed=['files','notes','tasks','events','kanban','habits','passwords'];
+  try{
+    const data=JSON.parse(await file.text());
+    const keys=allowed.filter(k=>Array.isArray(data?.[k]));
+    if(!keys.length) throw new Error('Backup não contém coleções reconhecidas.');
+    const total=keys.reduce((n,k)=>n+data[k].length,0);
+    if(!confirm(`Mesclar ${total} registros do backup? Nada será apagado.`)) return;
+    let saved=0;
+    for(const k of keys) for(const item of data[k]){
+      if(!item||typeof item!=='object'||typeof item.id!=='string') continue;
+      if(await DB.put(k,item)) saved++;
+    }
+    toast(`Backup restaurado: ${saved} registros`,'ok');
+    pushNotif('Backup restaurado',`${saved} registros importados.`,'ok');
+    for(const id of ['files','notes','tasks','kanban','habits','passwords']) if(State.running.has(id)) openApp(id,true);
+  }catch(e){toast('Falha ao restaurar: '+e.message,'err');}
+}
+function chooseBackup(){
+  const input=el('input',{type:'file',accept:'application/json,.json',style:'display:none',onchange:e=>{importBackup(e.target.files?.[0]);e.target.value='';}});
+  document.body.append(input); input.click(); setTimeout(()=>input.remove(),60000);
 }
 
 // 20. MODAL
@@ -1978,7 +2058,7 @@ function renderCloud(container){
       el('h3',{}, '☁️ Cloud não configurado'),
       el('p',{}, 'O sistema funciona 100% offline. Para Cloud com Magic Link:'),
       el('div',{style:'text-align:left;font-size:12px;line-height:1.8;color:var(--dim);padding:12px;background:var(--pan3);border-radius:8px;margin-bottom:12px'},
-        el('b',{style:'color:var(--gold)'}, '1. Configure SUPABASE_URL e SUPABASE_KEY'), el('br'), 'Edite as linhas no topo do HTML.',
+        el('b',{style:'color:var(--gold)'}, '1. Abra Ajustes → Cloud → Configurar / testar'), el('br'), 'Informe a URL e a publishable/anon key do seu projeto.',
         el('br'), el('br'),
         el('b',{style:'color:var(--gold)'}, '2. Ou configure em Ajustes'), el('br'), 'Ajustes → Cloud → Cole URL + Key.'
       ),
@@ -2230,8 +2310,9 @@ reg('settings', {title:'Ajustes', icon:'⚙️', render(body){
         row('Status', el('span',{class:'chip '+(Cloud.isAuthenticated()?'ok':(Cloud.isConfigured()?'warn':''))}, !Cloud.isConfigured()?'Não configurado':(Cloud.isAuthenticated()?'☁️ '+(Cloud.profile?.username||'Online'):'Configurado'))),
         row('URL', el('span',{style:'font-size:10px;font-family:monospace;color:var(--mute);max-width:130px;overflow:hidden;text-overflow:ellipsis'}, Cloud.url || '—')),
         el('div',{class:'btn-row', style:'margin-top:8px'},
-          el('button',{class:'btn btn-sm', onclick:()=>openApp('messenger')}, '💬 Messenger'),
-          Cloud.isAuthenticated() ? el('button',{class:'btn btn-sm btn-ghost', onclick:async()=>{ const n=await Cloud.syncNotes(); const t=await Cloud.syncTasks(); toast(`Sync: ${n} notas, ${t} tarefas`,'ok'); }}, '🔄 Sincronizar') : null,
+          el('button',{class:'btn btn-sm', onclick:openCloudConfig}, '🔧 Configurar / testar'),
+          el('button',{class:'btn btn-sm btn-ghost', onclick:()=>openApp('messenger')}, '💬 Messenger'),
+          Cloud.isAuthenticated() ? el('button',{class:'btn btn-sm btn-ghost', onclick:async()=>{ try{const n=await Cloud.syncNotes(); const t=await Cloud.syncTasks(); toast(`Sync: ${n} notas, ${t} tarefas`,'ok');}catch(e){toast('Sync falhou: '+e.message,'err');} }}, '🔄 Sincronizar') : null,
           Cloud.isAuthenticated() ? el('button',{class:'btn btn-sm btn-danger', onclick:async()=>{ if(confirm('Sair?')){ await Cloud.signOut(); paint(); } }}, 'Sair') : null
         )
       ),
@@ -2239,6 +2320,7 @@ reg('settings', {title:'Ajustes', icon:'⚙️', render(body){
         el('h4',{class:'app-h2'}, 'Dados'),
         el('div',{class:'btn-row'},
           el('button',{class:'btn btn-sm btn-ghost', onclick:exportData}, '⬇ Exportar'),
+          el('button',{class:'btn btn-sm btn-ghost', onclick:chooseBackup}, '⬆ Restaurar backup'),
           el('button',{class:'btn btn-sm btn-danger', onclick:()=>{
             if(confirm('Resetar TUDO?')){
               ['user','files','notes','tasks','events','kanban','habits','passwords','initialized','legalAccepted','aiHistory','aiProvider','aiApiKey','aiModel','aiVoiceOut','cloudUrl','cloudKey','weatherCache','weatherLoc','notifications'].forEach(k=>store.del(k));
@@ -2248,7 +2330,7 @@ reg('settings', {title:'Ajustes', icon:'⚙️', render(body){
           }}, 'Resetar')
         )
       ),
-      el('p',{style:'margin-top:14px;font-size:10px;color:var(--mute);text-align:center'}, `© 2026 ${AUTHOR} · v7.0`)
+      el('p',{style:'margin-top:14px;font-size:10px;color:var(--mute);text-align:center'}, `© 2026 ${AUTHOR} · v7.1`)
     );
   };
   paint();
@@ -2276,7 +2358,7 @@ reg('about', {title:'Sobre', icon:'ℹ️', render(body){
     el('div',{style:'text-align:center;padding:16px 0'},
       el('div',{style:'width:100px;height:100px;margin:0 auto 16px;display:grid;place-items:center'}, el('div',{html: LOGO_SVG(100)})),
       el('h2',{style:'font-size:24px;margin-bottom:4px;background:linear-gradient(135deg,var(--acc2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent'}, PRODUCT),
-      el('p',{style:'font-size:10px;color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-bottom:16px'}, 'Advanced v7.0'),
+      el('p',{style:'font-size:10px;color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-bottom:16px'}, 'Operational v7.1'),
       el('div',{style:'display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:20px'},
         el('span',{class:'chip gold'}, '⌘ Command'),
         el('span',{class:'chip ok'}, '🎤 Voice AI'),
@@ -2561,7 +2643,7 @@ function enterDesktop(){
     Cloud.init().then(ok => { updateCloudUI(); }).catch(()=>{});
   } else updateCloudUI();
   toast('🤖 Pressione ⌘K ou Ctrl+K · Assistente: Ctrl+I', 'ai', 5000);
-  pushNotif('Bem-vindo!', 'Pacific VIP OS 7.0 iniciado com sucesso.', 'ok');
+  pushNotif('Bem-vindo!', 'Pacific VIP OS 7.1 iniciado com sucesso.', 'ok');
 }
 function updateClock(){ const c = $('#clock'); if(c) c.textContent = now(); }
 function updateNet(){
@@ -2701,13 +2783,13 @@ matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => { i
 
 window.PacificVIP = {
   openApp, closeWin, openAI, closeAI, toggleAI,
-  openCmd, openBriefing, openShortcuts, exportData,
+  openCmd, openBriefing, openShortcuts, exportData, openCloudConfig,
   State, store, DB, Cloud, Weather, Voice, toast, pushNotif, Crypto, Legal, LOGO_SVG, AI,
   author: AUTHOR, product: PRODUCT,
-  version: '7.0.0-advanced'
+  version: '7.1.0-operational'
 };
 
-console.log('%c Pacific VIP OS 7.0 · Advanced ', 'background:linear-gradient(135deg,#1e6fff,#00d4ff,#ffd700);color:#fff;font-weight:bold;padding:4px 10px;border-radius:4px;font-size:14px');
+console.log('%c Pacific VIP OS 7.1 · Advanced ', 'background:linear-gradient(135deg,#1e6fff,#00d4ff,#ffd700);color:#fff;font-weight:bold;padding:4px 10px;border-radius:4px;font-size:14px');
 console.log('%c Voice AI · Command Palette · Kanban · Cofre · Briefing · Notificações ', 'color:#ffd700;font-weight:bold');
 console.log('%c © 2026 Nailson Lima ', 'color:#8fb8cf');
 </script>
