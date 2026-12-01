@@ -1,0 +1,38 @@
+PACIFIC VIP OS 7.3 — MENSAGEIRO CLOUD
+Configuração do backend concluída em 01/12/2026
+
+BACKEND CONFIGURADO
+- Projeto Supabase Lima Redator (xacuawtdrdqjoyxmkykg).
+- Migração de identidade aplicada à tabela pv_profiles.
+- Identidade com nome de exibição, @username e opção de descoberta.
+- Username único e validado (3–24 caracteres: letras minúsculas, números e _).
+- Política RLS de leitura de perfil ajustada: o próprio perfil ou perfis com descoberta ativada.
+- Tabela pv_messages já está na publicação supabase_realtime.
+- O aplicativo 7.3 contém integração Supabase, Magic Link, chat global, busca de perfis, DMs e perfil.
+
+TESTE NO CELULAR
+1. Publique o HTML 7.3 atualizado no GitHub Pages.
+2. Abra a página publicada no Chrome; não use o HTML aberto como content:// para o login Cloud.
+3. Abra Mensagens > Cloud.
+4. Digite seu e-mail e toque em Enviar link mágico.
+5. Abra o e-mail e toque no link. O navegador deve retornar ao aplicativo.
+6. No mensageiro, toque em Perfil e confirme nome, @username e a opção “Permitir que me encontrem”.
+7. Para validar mensagens entre pessoas, entre com uma segunda conta em outro navegador/dispositivo.
+8. Na conta 1, pesquise o @username da conta 2, abra a conversa e envie uma mensagem.
+9. Responda na conta 2. Confirme envio, recebimento e atualização em tempo real.
+10. Teste também o Chat Global.
+
+SE O LINK MÁGICO NÃO RETORNAR AO APP
+No Supabase Dashboard > Authentication > URL Configuration:
+- Site URL: URL publicada do Pacific VIP OS.
+- Redirect URLs: adicione a URL exata publicada e, se necessário, o caminho do HTML.
+Não use content:// como URL de redirecionamento.
+
+LIMITAÇÕES IMPORTANTES
+- A configuração de banco foi aplicada e verificada; o teste de envio entre duas contas ainda depende de uma segunda conta autenticada.
+- As mensagens ainda são armazenadas no banco como texto legível. Esta versão NÃO implementa criptografia ponta a ponta (E2EE).
+- Use somente publishable/anon key no HTML. Nunca inclua service_role.
+- O chat local via BroadcastChannel funciona somente entre abas do mesmo navegador; para conversar entre dispositivos, use Cloud.
+
+MIGRAÇÃO
+O arquivo PacificVIPOS_7_3_Messenger_Identity.sql contém a migração idempotente aplicada.
