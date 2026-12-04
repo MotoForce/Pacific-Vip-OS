@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#1e6fff">
 <meta name="author" content="Nailson Lima">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' https://esm.sh https://*.supabase.co; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https: wss: https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://ipapi.co https://api.openai.com https://api.groq.com https://generativelanguage.googleapis.com">
-<title>Pacific VIP OS 7.3 · © 2026 Nailson Lima</title>
+<title>Pacific VIP OS 7.3 · Web · © 2026 Nailson Lima</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Ccircle cx='128' cy='128' r='120' fill='%230a2540'/%3E%3Cpath d='M88 74 L104 40 L118 66 L138 66 L152 40 L168 74 L162 82 L94 82 Z' fill='%23ffd700'/%3E%3Cpath d='M78 92 L78 200 L108 200 L108 176 L78 176 Z' fill='%231e6fff'/%3E%3Cpath d='M78 92 C78 92 108 92 148 92 C182 92 198 118 198 138 C198 158 182 176 148 176 L108 176 L108 152 C130 152 152 152 158 138 C162 128 158 116 148 114 C132 111 108 112 108 112 L108 92 Z' fill='%231e6fff'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -328,7 +328,14 @@ input:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--glow)}
 .cloud-user:hover{border-color:var(--acc)}
 .cloud-user .avatar{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-size:12px;color:#fff;font-weight:700;flex-shrink:0}
 .cloud-user b{font-size:11px;display:block}
+
 .cloud-user small{font-size:10px;color:var(--mute)}
+.online-users{padding:0 0 8px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.online-user{cursor:default;padding:6px 8px}
+.online-user:hover{border-color:transparent}
+.presence-dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 7px var(--ok);flex-shrink:0}
+.msg-send:disabled{opacity:.45;cursor:wait}
+
 .room-list{display:flex;flex-direction:column;gap:3px}
 .room-item{padding:8px 10px;background:var(--pan2);border:1px solid var(--line);border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px}
 .room-item:hover{border-color:var(--acc)}
@@ -551,7 +558,7 @@ input:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--glow)}
 
 <div id="desktop" class="desktop hidden">
 <header class="topbar">
-<div class="top-brand"><div class="mark" id="topLogo"></div><b>Pacific VIP</b><small>OS 7.0</small></div>
+<div class="top-brand"><div class="mark" id="topLogo"></div><b>Pacific VIP</b><small>OS 7.3</small></div>
 <div class="top-status">
 <div class="pill hide-sm" id="savePill"><span class="dot" id="saveDot"></span><span id="saveTxt">Salvo</span></div>
 <div class="pill hide-sm"><span class="dot" id="netDot"></span><span id="netTxt">Online</span></div>
@@ -976,7 +983,7 @@ const Weather = {
 // 11. CLOUD (SUPABASE)
 const Cloud = {
   client:null, url: store.get('cloudUrl','') || SUPABASE_URL, key: store.get('cloudKey','') || SUPABASE_KEY,
-  user:null, profile:null, channel:null, ready:false,
+  user:null, profile:null, channel:null, presenceChannel:null, presenceUsers:[], onPresenceChange:null, ready:false,
   isConfigured(){ try{ const u=new URL(this.url); return u.protocol==='https:' && u.hostname.endsWith('.supabase.co') && !!this.key && this.key.length>30 && !this.key.includes('...'); }catch{return false;} },
   isAuthenticated(){ return !!this.user; },
   async init(){
@@ -985,27 +992,50 @@ const Cloud = {
     try{
       const { createClient } = await import('https://esm.sh/@supabase/supabase-js@2');
       this.client = createClient(this.url, this.key, {auth:{persistSession:true, autoRefreshToken:true, detectSessionInUrl:true, flowType:'pkce'}});
-      const { data: { session } } = await this.client.auth.getSession();
-      if(session){ this.user = session.user; await this.loadProfile(); }
-      this.client.auth.onAuthStateChange(async (event, session) => {
-        this.user = session?.user || null;
-        if(this.user) await this.loadProfile(); else this.profile = null;
-        updateCloudUI();
-        if(event === 'SIGNED_IN' && session){
-          toast('☁️ Bem-vindo, ' + (session.user.email||'').split('@')[0], 'ok');
-          pushNotif('Login realizado', 'Bem-vindo ao Pacific VIP OS', 'ok');
+      const { data: { session }, error: sessionError } = await this.client.auth.getSession();
+      if(sessionError) throw sessionError;
+      if(session){
+        this.user = session.user;
+        await this.loadProfile();
+      }
+      // Keep the auth callback synchronous: profile and presence work runs outside
+      // Supabase's auth event lock to avoid blocking token/session operations.
+      this.client.auth.onAuthStateChange((event, nextSession) => {
+        this.user = nextSession?.user || null;
+        if(!this.user){
+          this.profile = null;
+          this.stopPresence();
+          if(this.channel){ this.client.removeChannel(this.channel); this.channel = null; }
+          updateCloudUI();
+        }else{
+          updateCloudUI();
+          setTimeout(async()=>{
+            try{
+              await this.loadProfile();
+              await this.startPresence();
+              updateCloudUI();
+              if(event === 'SIGNED_IN'){
+                const label=this.profile?.display_name || this.profile?.username || 'sua conta';
+                toast('☁️ Sessão iniciada: '+label, 'ok');
+                pushNotif('Login realizado', 'Sua sessão está ativa no Pacific VIP OS', 'ok');
+              }
+            }catch(e){ console.warn('[Cloud auth]',e); }
+          },0);
         }
       });
       this.ready = true;
+      if(this.user) await this.startPresence();
       updateCloudUI();
       return true;
     }catch(e){ console.error('[Cloud]', e); return false; }
   },
   async loadProfile(){
     if(!this.user) return;
-    const fallback = (this.user.email||'user').split('@')[0].toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,18) || 'user';
     const suffix = String(this.user.id||'').replace(/-/g,'').slice(-6).toLowerCase();
+    const metadataName=String(this.user.user_metadata?.full_name || this.user.user_metadata?.name || '').trim();
+    const fallback=metadataName.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9_]/g,'_').replace(/_+/g,'_').replace(/^_|_$/g,'').slice(0,14) || 'usuario';
     const defaultHandle = `${fallback}_${suffix}`;
+    const defaultDisplay = metadataName.slice(0,40) || 'Usuário';
     try{
       const { data, error } = await this.client.from('pv_profiles').select('*').eq('id', this.user.id).maybeSingle();
       if(error) throw error;
@@ -1014,7 +1044,7 @@ const Cloud = {
         // Backfill missing identity fields for profiles created before 7.3 identity.
         const patch = {};
         if(!data.handle) patch.handle = defaultHandle;
-        if(!data.display_name) patch.display_name = data.username || fallback;
+        if(!data.display_name) patch.display_name = data.username || defaultDisplay;
         if(typeof data.discoverable !== 'boolean') patch.discoverable = true;
         if(Object.keys(patch).length){
           const {data:updated,error:updateError}=await this.client.from('pv_profiles').update(patch).eq('id',this.user.id).select('*').single();
@@ -1022,9 +1052,9 @@ const Cloud = {
           else Object.assign(this.profile,patch);
         }
       }else{
-        const display = fallback;
+        const display = defaultDisplay;
         const {data:created,error:createError}=await this.client.from('pv_profiles').insert({
-          id:this.user.id, username:display, display_name:display, handle:defaultHandle,
+          id:this.user.id, username:defaultHandle, display_name:display, handle:defaultHandle,
           avatar:'👤', plan:'free', discoverable:true
         }).select('*').single();
         if(createError) throw createError;
@@ -1032,8 +1062,8 @@ const Cloud = {
       }
     }catch(e){
       console.error('[Cloud profile]',e);
-      this.profile = this.profile || {id:this.user.id, username:fallback, display_name:fallback, handle:defaultHandle, avatar:'👤', plan:'free', discoverable:true};
-      toast('Perfil: aplique a migração de identidade 7.3 no Supabase para ativar usernames.', 'warn');
+      this.profile = this.profile || {id:this.user.id, username:defaultHandle, display_name:defaultDisplay, handle:defaultHandle, avatar:'👤', plan:'free', discoverable:true};
+      console.warn('[Cloud profile] Perfil remoto indisponível; usando identidade temporária nesta sessão.');
     }
   },
   async saveIdentity(displayName, handle, discoverable){
@@ -1050,6 +1080,15 @@ const Cloud = {
       throw error;
     }
     this.profile=data;
+    if(this.presenceChannel){
+      this.presenceChannel.track({
+        user_id:this.user.id,
+        display_name:data.display_name||data.username||'Usuário',
+        handle:data.handle||'',
+        avatar:data.avatar||'👤',
+        online_at:new Date().toISOString()
+      }).catch(e=>console.warn('[Cloud presence]',e));
+    }
     updateCloudUI();
     return data;
   },
@@ -1059,16 +1098,64 @@ const Cloud = {
     if(error) throw error;
   },
   async signOut(){
-    if(this.client) await this.client.auth.signOut();
+    if(this.presenceChannel) await this.stopPresence();
+    if(this.channel && this.client){ await this.client.removeChannel(this.channel); this.channel = null; }
+    if(this.client){
+      const {error}=await this.client.auth.signOut();
+      if(error) throw error;
+    }
     this.user = null; this.profile = null;
-    if(this.channel){ this.client.removeChannel(this.channel); this.channel = null; }
     updateCloudUI();
   },
-  async listRooms(){ const { data } = await this.client.from('pv_conversations').select('*').eq('type','public').order('created_at'); return data || []; },
-  async ensureGlobal(){ const rooms = await this.listRooms(); if(rooms.length) return rooms[0]; const { data } = await this.client.from('pv_conversations').insert({type:'public', name:'🌍 Chat Global', created_by: this.user.id}).select().single(); return data; },
+  async startPresence(){
+    if(!this.client || !this.user || this.presenceChannel) return;
+    const userId=this.user.id;
+    const ch=this.client.channel('pv-online-presence',{config:{presence:{key:userId}}});
+    this.presenceChannel=ch;
+    ch.on('presence',{event:'sync'},()=>{
+      const state=ch.presenceState();
+      const users=[];
+      Object.values(state).flat().forEach(p=>{
+        if(!p || p.user_id===userId) return;
+        if(!users.some(x=>x.user_id===p.user_id)) users.push(p);
+      });
+      this.presenceUsers=users;
+      if(typeof this.onPresenceChange==='function') this.onPresenceChange(users);
+    }).subscribe(status=>{
+      if(status==='SUBSCRIBED' && this.user?.id===userId){
+        ch.track({
+          user_id:userId,
+          display_name:this.profile?.display_name || this.profile?.username || 'Usuário',
+          handle:this.profile?.handle || '',
+          avatar:this.profile?.avatar || '👤',
+          online_at:new Date().toISOString()
+        }).catch(e=>console.warn('[Cloud presence]',e));
+      }
+    });
+  },
+  async stopPresence(){
+    const ch=this.presenceChannel;
+    this.presenceChannel=null;
+    this.presenceUsers=[];
+    if(ch && this.client){ try{ await ch.untrack(); }catch{} try{ await this.client.removeChannel(ch); }catch{} }
+    if(typeof this.onPresenceChange==='function') this.onPresenceChange([]);
+  },
+  async listRooms(){
+    const {data,error}=await this.client.from('pv_conversations').select('*').eq('type','public').order('created_at');
+    if(error) throw error;
+    return data||[];
+  },
+  async ensureGlobal(){
+    const rooms=await this.listRooms();
+    if(rooms.length) return rooms[0];
+    const {data,error}=await this.client.from('pv_conversations').insert({type:'public',name:'🌍 Chat Global',created_by:this.user.id}).select().single();
+    if(error) throw error;
+    return data;
+  },
   async listDMs(){
     if(!this.user) return [];
-    const { data } = await this.client.from('pv_conversation_members').select('conversation_id, conversations:pv_conversations(id,type,name)').eq('user_id', this.user.id);
+    const {data,error}=await this.client.from('pv_conversation_members').select('conversation_id, conversations:pv_conversations(id,type,name)').eq('user_id',this.user.id);
+    if(error) throw error;
     const dms = [];
     for(const row of (data||[])){
       if(row.conversations?.type === 'dm'){
@@ -1082,18 +1169,32 @@ const Cloud = {
     const dms = await this.listDMs();
     const ex = dms.find(d => d.otherId === otherId);
     if(ex) return ex;
-    const { data: conv } = await this.client.from('pv_conversations').insert({type:'dm', created_by: this.user.id}).select().single();
-    await this.client.from('pv_conversation_members').insert([{conversation_id: conv.id, user_id: this.user.id}, {conversation_id: conv.id, user_id: otherId}]);
-    return {id: conv.id, otherId, name, avatar, type:'dm'};
+    const {data:conv,error:convError}=await this.client.from('pv_conversations').insert({type:'dm',created_by:this.user.id}).select().single();
+    if(convError) throw convError;
+    const {error:memberError}=await this.client.from('pv_conversation_members').insert([
+      {conversation_id:conv.id,user_id:this.user.id},
+      {conversation_id:conv.id,user_id:otherId}
+    ]);
+    if(memberError) throw memberError;
+    return {id:conv.id,otherId,name,avatar,type:'dm'};
   },
   async send(convId, content){ const { data, error } = await this.client.from('pv_messages').insert({conversation_id: convId, user_id: this.user.id, content}).select().single(); if(error) throw error; return data; },
-  async load(convId, limit=80){ const { data } = await this.client.from('pv_messages').select('*, profiles:pv_profiles(username,avatar)').eq('conversation_id', convId).order('created_at', {ascending:true}).limit(limit); return data || []; },
-  subscribe(convId, cb){
-    if(this.channel){ this.client.removeChannel(this.channel); this.channel = null; }
-    this.channel = this.client.channel('chat:'+convId).on('postgres_changes', {event:'INSERT', schema:'public', table:'pv_messages', filter:`conversation_id=eq.${convId}`}, async payload => {
-      const { data } = await this.client.from('pv_messages').select('*, profiles:pv_profiles(username,avatar)').eq('id', payload.new.id).single();
-      if(data) cb(data);
-    }).subscribe();
+  async load(convId,limit=80){
+    const {data,error}=await this.client.from('pv_messages').select('*, profiles:pv_profiles(username,display_name,avatar)').eq('conversation_id',convId).order('created_at',{ascending:true}).limit(limit);
+    if(error) throw error;
+    return data||[];
+  },
+  subscribe(convId,cb,onStatus){
+    if(this.channel){ this.client.removeChannel(this.channel); this.channel=null; }
+    this.channel=this.client.channel('chat:'+convId)
+      .on('postgres_changes',{event:'INSERT',schema:'public',table:'pv_messages',filter:`conversation_id=eq.${convId}`},async payload=>{
+        try{
+          const {data,error}=await this.client.from('pv_messages').select('*, profiles:pv_profiles(username,display_name,avatar)').eq('id',payload.new.id).single();
+          if(error) throw error;
+          if(data) cb(data);
+        }catch(e){ console.warn('[Cloud message event]',e); }
+      })
+      .subscribe(status=>{ if(typeof onStatus==='function') onStatus(status); });
   },
   async searchUsers(q){
     if(!this.user || !q || q.length<2) return [];
@@ -1147,13 +1248,18 @@ function openCloudConfig(){
   ]);
 }
 function updateCloudUI(){
-  const txt = $('#cloudTxt');
-  if(txt){
-    if(Cloud.isAuthenticated()) txt.textContent = Cloud.profile?.username || 'Online';
-    else if(Cloud.isConfigured()) txt.textContent = 'Login';
-    else txt.textContent = 'Local';
+  const txt=$('#cloudTxt'), pill=$('#cloudPill');
+  const authenticated=Cloud.isAuthenticated();
+  const label=authenticated
+    ? (Cloud.profile?.display_name || Cloud.profile?.username || 'Conectado')
+    : (Cloud.isConfigured()?'Entrar':'Local');
+  if(txt) txt.textContent=label;
+  if(pill){
+    pill.classList.toggle('online',authenticated);
+    pill.setAttribute('aria-label',authenticated?'Sessão conectada: '+label:(Cloud.isConfigured()?'Entrar no mensageiro':'Modo local'));
+    pill.title=authenticated?'Sessão ativa · abrir mensageiro':'Abrir mensageiro';
+    pill.onclick=()=>openApp('messenger');
   }
-  if($('#cloudPill')) $('#cloudPill').onclick = () => openApp('messenger');
 }
 
 // 12. VOICE
@@ -2252,7 +2358,11 @@ function renderCloud(container){
           )
         );
       }catch(e){
-        toast('Erro: ' + e.message, 'err');
+        const detail=String(e?.message || e || 'Falha desconhecida');
+        const mailDomainRejected=/550|domain is not verified|not verified/i.test(detail);
+        toast(mailDomainRejected
+          ? 'E-mail não enviado: o domínio remetente precisa ser verificado no serviço de e-mail.'
+          : 'Falha ao solicitar o link: ' + detail, 'err', 6500);
         sendBtn.disabled = false; sendBtn.textContent = '✉️ Enviar link mágico';
       }
     }}, '✉️ Enviar link mágico');
@@ -2318,6 +2428,22 @@ function renderCloudChat(container){
     ]);
   }
 
+  const presenceBox=el('div',{class:'online-users'});
+  const paintPresence=users=>{
+    presenceBox.innerHTML='';
+    presenceBox.append(el('div',{class:'msg-section-title'},'Conectados agora · '+users.length));
+    if(!users.length){
+      presenceBox.append(el('p',{style:'font-size:10px;color:var(--mute);padding:4px 8px'},'Nenhum outro usuário online'));
+      return;
+    }
+    users.forEach(u=>presenceBox.append(el('div',{class:'cloud-user online-user'},
+      el('span',{class:'presence-dot'}),
+      el('div',{},el('b',{},u.display_name||'Usuário'),el('small',{},u.handle?'@'+u.handle:'Disponível'))
+    )));
+  };
+  Cloud.onPresenceChange=paintPresence;
+  paintPresence(Cloud.presenceUsers||[]);
+  sidebar.append(presenceBox);
   sidebar.append(el('div',{class:'msg-section-title'}, 'Salas'));
   Cloud.listRooms().then(async rooms => {
     let gr = rooms[0];
@@ -2343,7 +2469,9 @@ function renderCloudChat(container){
     si.oninput = async e => {
       const q = e.target.value.trim(); res.innerHTML = '';
       if(q.length < 2) return;
-      const users = await Cloud.searchUsers(q);
+      let users=[];
+      try{ users=await Cloud.searchUsers(q); }
+      catch(err){ console.warn('[Messenger search]',err); res.append(el('p',{style:'font-size:10px;color:var(--err);padding:4px 8px'},'Busca indisponível no momento')); return; }
       if(!users.length){ res.append(el('p',{style:'font-size:10px;color:var(--mute);padding:4px 8px'}, 'Nenhum')); return; }
       users.forEach(u => res.append(el('div',{class:'cloud-user', onclick:async()=>{
         const dm = await Cloud.findOrCreateDM(u.id, u.username, u.avatar);
@@ -2356,50 +2484,83 @@ function renderCloudChat(container){
     };
     sidebar.append(si, res);
     if(gr) openRoom(gr.id, gr.name || '🌍 Global', 'public');
+  }).catch(e=>{
+    console.error('[Messenger rooms]',e);
+    sidebar.append(el('p',{style:'font-size:11px;color:var(--err);padding:8px'},'Não foi possível carregar as salas. Verifique as tabelas e permissões do Supabase.'));
+    toast('Falha ao carregar salas do mensageiro.','err');
   });
   function openRoom(id, name, type, avatar){
     activeConv = id; activeName = name; activeType = type;
     paintMain(avatar);
   }
   async function paintMain(avatar){
-    main.innerHTML = '';
+    main.innerHTML='';
     if(!activeConv) return;
-    const header = el('div',{class:'msg-header'},
-      el('div',{class:'msg-avatar'}, avatar || (activeType==='public'?'🌍':'👤')),
-      el('div',{}, el('b',{}, activeName), el('small',{}, activeType==='public'?'Sala pública':'Mensagem direta'))
+    const statusText=el('small',{},activeType==='public'?'Sala pública':'Mensagem direta');
+    const header=el('div',{class:'msg-header'},
+      el('div',{class:'msg-avatar'},avatar||(activeType==='public'?'🌍':'👤')),
+      el('div',{},el('b',{},activeName),statusText)
     );
-    const area = el('div',{class:'msg-messages'});
-    const input = el('textarea',{class:'msg-input', placeholder:'Mensagem...', rows:1});
-
-    const send = async () => {
-      const txt = input.value.trim(); if(!txt) return;
-      input.value = '';
-      try{ await Cloud.send(activeConv, txt); }
-      catch(e){ toast('Erro: '+e.message, 'err'); }
+    const area=el('div',{class:'msg-messages'});
+    const input=el('textarea',{class:'msg-input',placeholder:'Mensagem...',rows:1});
+    const sendStatus=el('small',{style:'color:var(--mute);font-size:10px;min-width:52px;text-align:right'},'');
+    const btn=el('button',{class:'msg-send',title:'Enviar mensagem'},'➤');
+    const seen=new Set();
+    const appendMsg=m=>{
+      if(!m || !m.id || seen.has(m.id)) return;
+      seen.add(m.id);
+      const isMe=m.user_id===Cloud.user.id;
+      const name=m.profiles?.display_name||m.profiles?.username||'Usuário';
+      const bubble=el('div',{class:'msg-bubble '+(isMe?'me':'them')});
+      if(!isMe) bubble.append(el('div',{class:'name'},name));
+      bubble.append(
+        el('div',{},m.content||''),
+        el('div',{class:'msg-time'},m.created_at?new Date(m.created_at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'')
+      );
+      area.append(bubble);
+      area.scrollTop=area.scrollHeight;
     };
-
-    const btn = el('button',{class:'msg-send', onclick:send}, '➤');
-
-    const appendMsg = (m) => {
-      const isMe = m.user_id === Cloud.user.id;
-      const name = m.profiles?.username || 'Usuário';
-      const b = el('div',{class:'msg-bubble '+(isMe?'me':'them')});
-      if(!isMe) b.append(el('div',{class:'name'}, name));
-      b.append(el('div',{}, m.content), el('div',{class:'msg-time'}, new Date(m.created_at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})));
-      area.append(b); area.scrollTop = area.scrollHeight;
+    let sending=false;
+    const send=async()=>{
+      const txt=input.value.trim();
+      if(!txt||sending) return;
+      sending=true; btn.disabled=true; sendStatus.textContent='Enviando…';
+      try{
+        await Cloud.send(activeConv,txt);
+        input.value=''; input.style.height='auto'; sendStatus.textContent='Enviada';
+        setTimeout(()=>{if(sendStatus.isConnected)sendStatus.textContent='';},1800);
+      }catch(e){
+        console.warn('[Messenger send]',e);
+        sendStatus.textContent='Falha no envio';
+        toast('Não foi possível enviar. Verifique sua conexão e as permissões do chat.','err');
+      }finally{
+        sending=false; btn.disabled=false; input.focus();
+      }
     };
-
-    input.onkeydown = e => { if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); send(); } };
-    input.oninput = () => { input.style.height = 'auto'; input.style.height = Math.min(90, input.scrollHeight)+'px'; };
-
-    main.append(header, area, el('div',{class:'msg-input-area'}, input, btn));
-    setTimeout(()=>input.focus(), 50);
-
-    const msgs = await Cloud.load(activeConv);
-    if(!msgs.length) area.append(el('div',{style:'text-align:center;color:var(--mute);padding:30px 0;font-size:11px'}, 'Seja o primeiro! 👋'));
-    msgs.forEach(appendMsg);
-    area.scrollTop = area.scrollHeight;
-    Cloud.subscribe(activeConv, appendMsg);
+    btn.onclick=send;
+    input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}};
+    input.oninput=()=>{input.style.height='auto';input.style.height=Math.min(90,input.scrollHeight)+'px';};
+    main.append(header,area,el('div',{class:'msg-input-area'},input,btn,sendStatus));
+    statusText.textContent='Conectando ao chat…';
+    try{
+      // Subscribe first, then fetch history; IDs deduplicate messages arriving in both paths.
+      Cloud.subscribe(activeConv,appendMsg,status=>{
+        if(status==='SUBSCRIBED') statusText.textContent=activeType==='public'?'Sala pública · ao vivo':'Mensagem direta · ao vivo';
+        else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT') statusText.textContent='Reconexão necessária';
+        else if(status==='CLOSED') statusText.textContent='Desconectado';
+      });
+      const msgs=await Cloud.load(activeConv);
+      if(!msgs.length && area.childElementCount===0){
+        area.append(el('div',{style:'text-align:center;color:var(--mute);padding:30px 0;font-size:11px'},'Seja o primeiro! 👋'));
+      }
+      msgs.forEach(appendMsg);
+      area.scrollTop=area.scrollHeight;
+    }catch(e){
+      console.error('[Messenger history]',e);
+      statusText.textContent='Histórico indisponível';
+      area.append(el('div',{style:'text-align:center;color:var(--err);padding:20px;font-size:11px'},'Não foi possível carregar as mensagens. Verifique as permissões do Supabase.'));
+    }
+    setTimeout(()=>{if(input.isConnected)input.focus();},50);
   }
 }
 
