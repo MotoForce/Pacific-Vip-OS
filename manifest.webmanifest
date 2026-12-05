@@ -1,27 +1,37 @@
 {
-  "name": "TwoSix 3.0",
-  "short_name": "TwoSix",
+  "id": "./",
+  "name": "Pacific VIP OS 8.0 Alpha 2",
+  "short_name": "Pacific VIP",
+  "description": "Ambiente web modular Pacific VIP OS — versão Alpha 2.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#07111f",
-  "theme_color": "#0b5cff",
+  "background_color": "#04121c",
+  "theme_color": "#1e6fff",
   "orientation": "any",
-  "description": "TwoSix 3.0 WebOS com Drive, produtividade e Remote Secure.",
+  "lang": "pt-BR",
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
   "icons": [
     {
-      "src": "icons/icon-192.svg",
+      "src": "./icons/icon-192.png",
       "sizes": "192x192",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "icons/icon-512.svg",
+      "src": "./icons/icon-512.png",
       "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
-  ],
-  "author": "Nailson Rodrigues de Lima",
-  "copyright": "© 2026 Nailson Rodrigues de Lima"
+  ]
 }
