@@ -1083,6 +1083,24 @@ const Cloud = {
     updateCloudUI();
     return data;
   },
+  async signInWithGoogle(){
+    if(!this.client) throw new Error('Supabase ainda não foi inicializado. Abra o Messenger e tente novamente.');
+    if(location.protocol!=='https:' && location.hostname!=='localhost')
+      throw new Error('O login Google exige HTTPS. Abra o Pacific VIP OS pela URL publicada.');
+    const redirect=location.origin+location.pathname;
+    const {error}=await this.client.auth.signInWithOAuth({
+      provider:'google',
+      options:{redirectTo:redirect}
+    });
+    if(error){
+      const detail=[error.message,error.code&&('código '+error.code),error.status&&('HTTP '+error.status)].filter(Boolean).join(' · ');
+      if(/provider.*disabled|unsupported provider/i.test(error.message||''))
+        throw new Error('O provedor Google não está habilitado em Supabase → Authentication → Providers → Google. '+detail);
+      if(/redirect|url/i.test(error.message||''))
+        throw new Error('URL de retorno não autorizada. Cadastre '+redirect+' em Supabase → Authentication → URL Configuration → Redirect URLs. '+detail);
+      throw new Error('Falha no login Google: '+(detail||'erro sem detalhes retornados pelo Supabase'));
+    }
+  },
   async sendMagicLink(email){
     if(!this.client) throw new Error('Cloud não configurado. Inicialize o Supabase e tente novamente.');
     if(location.protocol!=='https:' && location.hostname!=='localhost')
@@ -2303,7 +2321,14 @@ function renderCloud(container){
         sendBtn.disabled = false; sendBtn.textContent = '✉️ Enviar link mágico';
       }
     }}, '✉️ Enviar link mágico');
+    const googleBtn = el('button',{class:'btn', style:'width:100%;justify-content:center;padding:12px;margin-bottom:12px;background:#fff;color:#202124;border:1px solid #dadce0;font-weight:700', onclick:async()=>{
+      googleBtn.disabled=true; googleBtn.textContent='⏳ Abrindo Google...';
+      try{ await Cloud.signInWithGoogle(); }
+      catch(e){ toast('Erro: '+e.message,'err'); googleBtn.disabled=false; googleBtn.textContent='🌐 Entrar com Google'; }
+    }}, '🌐 Entrar com Google');
     wrap.append(
+      googleBtn,
+      el('div',{style:'display:flex;align-items:center;gap:10px;margin:2px 0 14px;color:var(--mute);font-size:10px'}, el('span',{style:'height:1px;background:var(--line);flex:1'}), 'OU', el('span',{style:'height:1px;background:var(--line);flex:1'})),
       el('h3',{}, '✉️ Magic Link'),
       el('p',{}, 'Digite seu email. Você receberá um link para entrar sem senha.'),
       emailInput, sendBtn,

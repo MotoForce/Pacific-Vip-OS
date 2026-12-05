@@ -27,3 +27,7 @@
 - O cofre legado mantém formato e compatibilidade anteriores; teste de descriptografia é obrigatório após migração.
 - Gemini foi mantido intocado; não houve teste de chamada remota nesta sessão.
 - Alpha 2 não é versão estável/comercial.
+
+
+## Login Google (Alpha 2)
+O Messenger agora oferece **Entrar com Google**, mantendo o Magic Link como alternativa. O OAuth retorna para a URL publicada do próprio aplicativo. Antes do teste, confirme no Supabase Authentication → URL Configuration → Redirect URLs a URL exata `https://motoforce.github.io/Pacific-Vip-OS/`. O callback OAuth cadastrado no Google Cloud permanece o callback do projeto Supabase.
