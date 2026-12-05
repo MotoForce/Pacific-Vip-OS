@@ -1,0 +1,16 @@
+/** Diagnóstico local: não substitui auditoria de segurança nem autenticação do servidor. */
+export function runSecurityAudit(app = window.PacificVIP) {
+  const checks = [];
+  const secure = window.isSecureContext === true;
+  checks.push({ id: 'secure-context', label: 'Contexto HTTPS/WebCrypto', ok: secure, detail: secure ? 'Contexto seguro disponível.' : 'Use HTTPS ou localhost para WebCrypto e instalação PWA.' });
+  const idb = 'indexedDB' in window;
+  checks.push({ id: 'indexeddb', label: 'IndexedDB', ok: idb, detail: idb ? 'Armazenamento estruturado disponível.' : 'IndexedDB indisponível neste navegador.' });
+  const sw = 'serviceWorker' in navigator;
+  checks.push({ id: 'service-worker', label: 'Service Worker', ok: sw, detail: sw ? 'Navegador oferece suporte a Service Worker.' : 'Navegador sem suporte a Service Worker.' });
+  const pin = app?.State?.user?.pin;
+  checks.push({ id: 'legacy-pin', label: 'PIN local legado', ok: !pin, severity: pin ? 'warning' : 'ok', detail: pin ? 'A versão-base mantém o PIN em formato legível no armazenamento local. Não é autenticação forte; evite reutilizar senhas.' : 'Nenhum PIN protegido por PBKDF2 (quando migrado) em texto foi detectado no perfil carregado.' });
+  const key = (() => { try { return sessionStorage.getItem('pv72:ai-key'); } catch { return null; } })();
+  checks.push({ id: 'ai-key-session', label: 'Chave de IA', ok: !key, severity: key ? 'warning' : 'ok', detail: key ? 'Há uma chave de provedor na sessão do navegador; scripts da página podem acessá-la. Para produção, use proxy de servidor.' : 'Nenhuma chave de IA encontrada na sessão atual.' });
+  checks.push({ id: 'messenger-e2ee', label: 'Mensageiro E2EE', ok: false, severity: 'warning', detail: 'E2EE ainda não implementada nesta Alpha. O chat cloud 7.3 não deve ser tratado como ponta a ponta criptografado.' });
+  return { version: '8.0.0-alpha.1', generatedAt: new Date().toISOString(), checks, summary: { total: checks.length, attention: checks.filter(x => !x.ok).length } };
+}
