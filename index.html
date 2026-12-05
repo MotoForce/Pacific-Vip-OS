@@ -481,6 +481,12 @@ input:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--glow)}
   }
 }
 
+
+.google-login{width:100%;margin-top:12px;padding:12px 16px;border:1px solid rgba(255,255,255,.22);border-radius:10px;background:#fff;color:#202124;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}
+.google-login span{font-weight:900;font-size:18px;color:#4285f4}
+.google-login:disabled{opacity:.65;cursor:wait}
+.google-login-status{min-height:18px;margin-top:8px;font-size:11px;color:var(--dim);line-height:1.45}
+
 </style>
 </head>
 <body>
@@ -540,7 +546,9 @@ input:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--glow)}
 <div id="lockDate" class="lock-date"></div>
 <div id="lockUser" class="lock-user">Usuário</div>
 <input id="lockPin" class="hidden" type="password" inputmode="numeric" placeholder="PIN" maxlength="12">
-<button id="btnUnlock" class="primary">Entrar</button>
+<button id="btnUnlock" class="primary">Entrar com PIN</button>
+<button id="btnGoogleLogin" class="google-login" type="button"><span aria-hidden="true">G</span> Entrar com Google</button>
+<div id="googleLoginStatus" class="google-login-status" role="status"></div>
 <div id="lockError" class="error"></div>
 </div>
 </section>
@@ -2857,15 +2865,40 @@ function startSession(){
   continueSession();
 }
 function continueSession(){
-  if(PinSecurity.enabled()){
-    $('#lock').classList.remove('hidden');
-    $('#lockUser').textContent = State.user.name;
-    $('#lockPin').classList.remove('hidden');
-    tickLock();
+  const hasPin=PinSecurity.enabled();
+  $('#lock').classList.remove('hidden');
+  $('#lockUser').textContent = State.user.name;
+  $('#lockPin').classList.toggle('hidden',!hasPin);
+  $('#btnUnlock').classList.toggle('hidden',!hasPin);
+  tickLock();
+  if(hasPin){
     $('#btnUnlock').onclick = tryUnlock;
     $('#lockPin').onkeydown = e => { if(e.key === 'Enter') tryUnlock(); };
     $('#lockPin').focus();
-  } else enterDesktop();
+  }
+  let localBtn=$('#btnContinueLocal');
+  if(!localBtn){
+    localBtn=document.createElement('button');
+    localBtn.id='btnContinueLocal'; localBtn.type='button'; localBtn.className='google-login';
+    localBtn.textContent='Continuar sem conta';
+    $('#lockError').before(localBtn);
+  }
+  localBtn.classList.toggle('hidden',hasPin);
+  localBtn.onclick=()=>{ $('#lock').classList.add('hidden'); enterDesktop(); };
+  const googleBtn=$('#btnGoogleLogin');
+  if(googleBtn) googleBtn.onclick=async()=>{
+    const status=$('#googleLoginStatus');
+    googleBtn.disabled=true;
+    if(status) status.textContent='Conectando ao Supabase…';
+    try{
+      if(!Cloud.ready){ const ok=await Cloud.init(); if(!ok) throw new Error('Não foi possível inicializar o Supabase. Confira a conexão e a chave pública.'); }
+      if(status) status.textContent='Redirecionando para o Google…';
+      await Cloud.signInWithGoogle();
+    }catch(e){
+      if(status) status.textContent=e.message||'Falha ao iniciar o login Google.';
+      googleBtn.disabled=false;
+    }
+  };
 }
 async function tryUnlock(){const pin=$('#lockPin').value;if(await PinSecurity.check(pin)){unlockedPin=pin;$('#lockError').textContent='';$('#lock').classList.add('hidden');enterDesktop();}else{$('#lockError').textContent='PIN incorreto.';$('#lockPin').value='';$('#lockPin').focus();}}
 function tickLock(){
