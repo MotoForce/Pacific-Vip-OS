@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Pacific VIP OS 8.6 — Google Login",
-  "short_name": "Pacific VIP OS",
-  "description": "Ambiente integrado Pacific com TwoSix, Nator e autenticação Google.",
+  "name": "Pacific VIP OS 9.0 — Native Unified",
+  "short_name": "Pacific VIP OS 9.0",
+  "description": "Workspace único Pacific com produtividade, segurança e autenticação Google.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

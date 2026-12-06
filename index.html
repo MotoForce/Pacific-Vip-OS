@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="author" content="Nailson Lima">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' https://esm.sh https://*.supabase.co; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https: wss: https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://ipapi.co https://api.openai.com https://api.groq.com https://generativelanguage.googleapis.com">
-<title>Pacific VIP OS 8.6 Google Login · © 2026 Nailson Lima</title>
+<title>Pacific VIP OS 9.0 Native Unified · © 2026 Nailson Lima</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Ccircle cx='128' cy='128' r='120' fill='%230a2540'/%3E%3Cpath d='M88 74 L104 40 L118 66 L138 66 L152 40 L168 74 L162 82 L94 82 Z' fill='%23ffd700'/%3E%3Cpath d='M78 92 L78 200 L108 200 L108 176 L78 176 Z' fill='%231e6fff'/%3E%3Cpath d='M78 92 C78 92 108 92 148 92 C182 92 198 118 198 138 C198 158 182 176 148 176 L108 176 L108 152 C130 152 152 152 158 138 C162 128 158 116 148 114 C132 111 108 112 108 112 L108 92 Z' fill='%231e6fff'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -521,13 +521,23 @@ html,body{min-height:100%} body{min-height:100dvh}
 .dash-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
 @media(max-width:600px){.dash-hero{padding:14px}.dash-hero>.btn{width:100%}.dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+/* Pacific 9.0 — componentes nativos integrados */
+.p9-panel{background:var(--pan2);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;max-width:100%}
+.p9-panel h3{margin:0;font-size:19px}.p9-panel h4{margin:8px 0 0}.p9-field{display:flex;flex-direction:column;gap:6px}
+.p9-editor{width:100%;min-height:260px;resize:vertical;font-family:inherit;line-height:1.55}
+.p9-actions{display:flex;gap:8px;flex-wrap:wrap}.p9-muted{color:var(--muted);font-size:12px}
+.p9-table-wrap{max-width:100%;overflow:auto}.p9-table{border-collapse:collapse;width:100%;font-size:13px}.p9-table td,.p9-table th{border:1px solid var(--line);padding:8px;text-align:left}.p9-table th{background:var(--pan)}
+.p9-slide-list,.p9-list{display:grid;gap:8px}.p9-slide-preview,.p9-list-item{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--pan)}
+.p9-slide-preview{min-height:120px}.p9-list-item{display:flex;flex-direction:column;gap:4px}.p9-list-item span{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+@media(max-width:640px){.p9-panel{padding:12px}.p9-actions>.btn{flex:1 1 130px}.p9-editor{min-height:220px}}
 </style>
 </head>
 <body>
 
 <section id="legalGate" class="legal-gate hidden">
 <div class="card">
-<div class="brand"><div class="mark" id="legalLogo"></div><div><b>Pacific VIP OS 8.4</b><small>Termos e Privacidade</small></div></div>
+<div class="brand"><div class="mark" id="legalLogo"></div><div><b>Pacific VIP OS 9.0</b><small>Termos e Privacidade</small></div></div>
 <h2>Aceite obrigatório</h2>
 <p>Antes de usar, leia e aceite os documentos legais.</p>
 <div class="legal-buttons"><button id="btnTerms">📄 Termos</button><button id="btnPrivacy">🔒 Privacidade</button></div>
@@ -540,7 +550,7 @@ html,body{min-height:100%} body{min-height:100dvh}
 
 <section id="setup" class="setup hidden">
 <div class="card">
-<div class="brand"><div class="mark" id="setupLogo"></div><div><b>Pacific VIP OS 8.4</b><small>Configuração inicial</small></div></div>
+<div class="brand"><div class="mark" id="setupLogo"></div><div><b>Pacific VIP OS 9.0</b><small>Configuração inicial</small></div></div>
 <div id="setupP1">
 <h2>Bem-vindo</h2>
 <p>Sistema operacional web com <strong>IA com voz</strong>, Command Palette, Kanban, cofre de senhas e mais.</p>
@@ -588,15 +598,15 @@ html,body{min-height:100%} body{min-height:100dvh}
 <div id="boot" class="boot">
 <div class="boot-mark" id="bootLogo"></div>
 <div class="boot-title">Pacific VIP OS</div>
-<div class="boot-ed">Alpha 2 · Stable & Secure</div>
+<div class="boot-ed">Native Unified · Stable & Secure</div>
 <div class="boot-text" id="bootText">Inicializando...</div>
 <div class="progress"><span id="bootBar"></span></div>
-<div class="boot-hint"><span>v8.0.0-alpha.1</span><span>·</span><span>Voice AI</span><span>·</span><span>Command</span><span>·</span><b>© Nailson Lima</b></div>
+<div class="boot-hint"><span>v9.0.0-native</span><span>·</span><span>Voice AI</span><span>·</span><span>Command</span><span>·</span><b>© Nailson Lima</b></div>
 </div>
 
 <div id="desktop" class="desktop hidden">
 <header class="topbar">
-<div class="top-brand"><div class="mark" id="topLogo"></div><b>Pacific VIP</b><small>OS 7.0</small></div>
+<div class="top-brand"><div class="mark" id="topLogo"></div><b>Pacific VIP</b><small>OS 9.0</small></div>
 <div class="top-status">
 <div class="pill hide-sm" id="savePill"><span class="dot" id="saveDot"></span><span id="saveTxt">Salvo</span></div>
 <div class="pill hide-sm"><span class="dot" id="netDot"></span><span id="netTxt">Online</span></div>
@@ -609,7 +619,7 @@ html,body{min-height:100%} body{min-height:100dvh}
 <main id="desktopArea" class="desktop-area"></main>
 <div class="widgets" id="widgets"></div>
 <section id="startMenu" class="start-menu hidden">
-<div class="start-head"><div><strong id="startUser">Usuário</strong><small>Pacific VIP OS 8.4</small></div><button id="powerBtn">⏻</button></div>
+<div class="start-head"><div><strong id="startUser">Usuário</strong><small>Pacific VIP OS 9.0</small></div><button id="powerBtn">⏻</button></div>
 <input id="searchApps" class="search" placeholder="Pesquisar...  (⌘K)">
 <div id="appGrid" class="app-grid"></div>
 <div class="start-bottom">
@@ -685,8 +695,8 @@ html,body{min-height:100%} body{min-height:100dvh}
 <script>
 "use strict";
 /* ============================================================
-   Pacific VIP OS 8.6 Google Login · © 2026 Nailson Lima
-   Arquivo único · v8.0.0-alpha.1 · Stable & Secure
+   Pacific VIP OS 9.0 Native Unified · © 2026 Nailson Lima
+   Arquivo único · v9.0.0-native · Stable & Secure
    ============================================================ */
 
 // ═══════════════════════════════════════════════════════════
@@ -698,7 +708,7 @@ const SUPABASE_KEY = 'sb_publishable_G_jbQLjCpqVYxSGT4LC7bw_9YBmjZWI'; // Publis
 // ═══════════════════════════════════════════════════════════
 
 const AUTHOR = 'Nailson Lima';
-const PRODUCT = 'Pacific VIP OS 8.6 Google Login';
+const PRODUCT = 'Pacific VIP OS 9.0 Native Unified';
 const LEGAL_VERSION = '1.2';
 
 // ---------- HELPERS ----------
@@ -1787,57 +1797,114 @@ const Apps = {};
 function reg(id, def){ Apps[id] = def; }
 
 
-// PACIFIC VIP OS 8.4 — aplicativos integrados TwoSix + Nator
-function renderIntegratedModule(body, cfg) {
-  body.innerHTML = '';
-  const wrap = el('div',{class:'integrated-app'});
-  const head = el('div',{class:'integrated-app-head'},
-    el('div',{},
-      el('h3',{class:'app-h1'}, cfg.heading),
-      el('p',{class:'integrated-app-note'}, cfg.description)
-    ),
-    el('button',{class:'btn btn-sm btn-ghost', onclick:()=> {
-      const f = wrap.querySelector('iframe');
-      if(f) f.contentWindow.location.reload();
-    }}, '↻ Recarregar')
-  );
-  const frame = el('iframe',{
-    class:'integrated-app-frame',
-    title:cfg.heading,
-    src:cfg.src,
-    loading:'lazy',
-    referrerpolicy:'strict-origin-when-cross-origin',
-    allow:'clipboard-read; clipboard-write; microphone; camera; fullscreen; display-capture',
-    sandbox:'allow-scripts allow-same-origin allow-forms allow-downloads allow-modals allow-popups allow-popups-to-escape-sandbox'
-  });
-  wrap.append(head,frame);
-  body.append(wrap);
+
+// PACIFIC VIP OS 9.0 — INTEGRAÇÃO NATIVA (SEM APLICATIVOS EXTERNOS/IFRAMES)
+const P9Store = {
+  read(key, fallback){ try { const v=JSON.parse(localStorage.getItem('pacific9:'+key)); return v===null?fallback:(v??fallback); } catch { return fallback; } },
+  write(key, value){ localStorage.setItem('pacific9:'+key, JSON.stringify(value)); }
+};
+function p9Download(name, content, type='text/plain;charset=utf-8'){
+  const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-reg('twosix-suite', {title:'TwoSix Suite', icon:'🧩', render(body){
-  renderIntegratedModule(body,{heading:'TwoSix Suite',description:'Ferramentas de escritório e produtividade integradas ao Pacific.',src:'./modules/twosix.html'});
-}});
-reg('nator-workspace', {title:'Nator Workspace', icon:'🛡️', render(body){
-  renderIntegratedModule(body,{heading:'Nator Workspace',description:'Ferramentas técnicas, terminal e resposta a incidentes do Nator.',src:'./modules/nator.html'});
-}});
+function p9Field(label, value, placeholder, rows=4){
+  return el('label',{class:'p9-field'},el('span',{},label),el('textarea',{class:'input',rows,placeholder,value:value||''}));
+}
+function p9Button(label, fn, cls='btn'){
+  return el('button',{class:cls,type:'button',onclick:fn},label);
+}
+function p9Panel(title, description, ...children){
+  return el('section',{class:'p9-panel'},el('h3',{},title),el('p',{class:'app-sub'},description),...children);
+}
+function p9Status(node, message){ if(node) node.textContent=message; }
+const P9Native={
+  writer(body){
+    body.innerHTML='';
+    const saved=P9Store.read('writer',{title:'Documento sem título',content:''});
+    const title=el('input',{class:'input',value:saved.title,placeholder:'Título do documento'});
+    const editor=el('textarea',{class:'input p9-editor',rows:18,placeholder:'Escreva seu documento...'});editor.value=saved.content;
+    const status=el('small',{class:'p9-muted'},'Salvamento local automático ao clicar em Salvar.');
+    body.append(p9Panel('Pacific Writer','Editor de texto nativo do Pacific, incorporando o fluxo de documentos do TwoSix e Nator.',title,editor,
+      el('div',{class:'p9-actions'},
+        p9Button('Salvar',()=>{P9Store.write('writer',{title:title.value||'Documento sem título',content:editor.value});p9Status(status,'Documento salvo neste dispositivo.');}),
+        p9Button('Exportar TXT',()=>p9Download((title.value||'documento')+'.txt',editor.value)),
+        p9Button('Exportar HTML',()=>p9Download((title.value||'documento')+'.html','<!doctype html><meta charset="utf-8"><title>'+String(title.value).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</title><article style="font:16px/1.6 system-ui;max-width:850px;margin:40px auto;white-space:pre-wrap">'+editor.value.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</article>','text/html;charset=utf-8'))
+      ),status));
+  },
+  sheets(body){
+    body.innerHTML='';
+    const initial=P9Store.read('sheets',{csv:'Item;Quantidade;Observação\nExemplo;1;Editar esta linha'});
+    const area=el('textarea',{class:'input p9-editor',rows:15});area.value=initial.csv;
+    const status=el('small',{class:'p9-muted'},'Formato CSV simples separado por ponto e vírgula.');
+    const preview=el('div',{class:'p9-table-wrap'});
+    function draw(){preview.innerHTML='';const rows=area.value.split(/\r?\n/).filter(Boolean).slice(0,100);const table=el('table',{class:'p9-table'});rows.forEach((line,i)=>{const tr=el('tr');line.split(';').slice(0,12).forEach(cell=>tr.append(el(i===0?'th':'td',{},cell)));table.append(tr)});preview.append(table)}
+    body.append(p9Panel('Pacific Sheets','Planilhas leves com edição tabular, importação e exportação CSV.',area,el('div',{class:'p9-actions'},
+      p9Button('Atualizar prévia',draw),p9Button('Salvar',()=>{P9Store.write('sheets',{csv:area.value});p9Status(status,'Planilha salva localmente.');}),p9Button('Exportar CSV',()=>p9Download('pacific-planilha.csv',area.value,'text/csv;charset=utf-8')),
+      p9Button('Importar CSV',()=>{const input=document.createElement('input');input.type='file';input.accept='.csv,text/csv';input.onchange=async()=>{if(input.files[0]){area.value=(await input.files[0].text()).slice(0,500000);draw();p9Status(status,'CSV carregado. Revise os dados antes de salvar.')}};input.click();})
+    ),preview,status));draw();
+  },
+  slides(body){
+    body.innerHTML='';
+    let slides=P9Store.read('slides',[{title:'Apresentação Pacific',body:'Apresente sua ideia aqui.'}]);
+    const list=el('div',{class:'p9-slide-list'}),preview=el('div',{class:'p9-slide-preview'});
+    function render(){list.innerHTML='';preview.innerHTML='';slides.forEach((s,i)=>{list.append(p9Button((i+1)+'. '+(s.title||'Slide sem título'),()=>edit(i),'btn btn-ghost'));});if(slides.length){preview.append(el('h2',{},slides[0].title),el('p',{},slides[0].body));}}
+    function edit(i){const s=slides[i];const t=el('input',{class:'input',value:s.title,placeholder:'Título'}),b=el('textarea',{class:'input',rows:6});b.value=s.body;const status=el('small',{class:'p9-muted'},'');const save=p9Button('Aplicar alterações',()=>{slides[i]={title:t.value,body:b.value};P9Store.write('slides',slides);render();p9Status(status,'Slide salvo.');});preview.innerHTML='';preview.append(el('h3',{},'Editar slide '+(i+1)),t,b,save,status);}
+    body.append(p9Panel('Pacific Present','Criador nativo de apresentações em cartões, com edição e exportação JSON.',list,preview,el('div',{class:'p9-actions'},
+      p9Button('Novo slide',()=>{slides.push({title:'Novo slide',body:''});P9Store.write('slides',slides);render();edit(slides.length-1);}),
+      p9Button('Exportar apresentação',()=>p9Download('pacific-apresentacao.json',JSON.stringify({format:'pacific-slides-v1',slides},null,2),'application/json')),
+      p9Button('Salvar',()=>{P9Store.write('slides',slides);render();})
+    )));render();
+  },
+  security(body){
+    body.innerHTML='';
+    const assets=P9Store.read('security-assets',[]),incidents=P9Store.read('security-incidents',[]);
+    const name=el('input',{class:'input',placeholder:'Ativo / equipamento / sistema'}),owner=el('input',{class:'input',placeholder:'Responsável / setor'});
+    const assetList=el('div',{class:'p9-list'}),incidentTitle=el('input',{class:'input',placeholder:'Título do incidente'}),incidentDesc=el('textarea',{class:'input',rows:3,placeholder:'Descrição, evidências e ações tomadas'}),incidentList=el('div',{class:'p9-list'}),status=el('small',{class:'p9-muted'},'Registros armazenados localmente neste dispositivo.');
+    function refresh(){assetList.innerHTML='';assets.forEach(a=>assetList.append(el('div',{class:'p9-list-item'},el('b',{},a.name),el('span',{},a.owner||'Sem responsável'))));incidentList.innerHTML='';incidents.forEach(a=>incidentList.append(el('div',{class:'p9-list-item'},el('b',{},a.title),el('span',{},a.description))));}
+    body.append(p9Panel('Pacific Security Desk','Inventário básico de ativos e registro de incidentes inspirado nos fluxos operacionais do Nator. Não executa comandos nem realiza varredura de rede.',
+      el('h4',{},'Inventário de ativos'),name,owner,p9Button('Adicionar ativo',()=>{if(!name.value.trim())return p9Status(status,'Informe o nome do ativo.');assets.push({name:name.value.trim(),owner:owner.value.trim(),createdAt:new Date().toISOString()});P9Store.write('security-assets',assets);name.value='';owner.value='';refresh();}),
+      assetList,el('hr'),el('h4',{},'Registro de incidente'),incidentTitle,incidentDesc,p9Button('Registrar incidente',()=>{if(!incidentTitle.value.trim())return p9Status(status,'Informe o título do incidente.');incidents.unshift({title:incidentTitle.value.trim(),description:incidentDesc.value.trim(),createdAt:new Date().toISOString()});P9Store.write('security-incidents',incidents);incidentTitle.value='';incidentDesc.value='';refresh();}),
+      incidentList,el('div',{class:'p9-actions'},p9Button('Exportar inventário e incidentes',()=>p9Download('pacific-security-backup.json',JSON.stringify({assets,incidents,exportedAt:new Date().toISOString()},null,2),'application/json'))),status));refresh();
+  },
+  automation(body){
+    body.innerHTML='';
+    const catalog=[
+      ['Backup de dados locais','Exporta os dados nativos deste espaço em JSON.'],
+      ['Verificação de integridade','Exibe um checklist manual de validação do ambiente.'],
+      ['Rotina de resposta','Registra etapas recomendadas para análise de incidentes.']
+    ];
+    const output=el('div',{class:'p9-list'});
+    catalog.forEach(([name,desc])=>output.append(el('div',{class:'p9-list-item'},el('b',{},name),el('span',{},desc))));
+    body.append(p9Panel('Pacific Automations','Catálogo seguro de rotinas assistidas. Macros arbitrárias e execução de comandos do Nator não são importadas nem executadas.',
+      output,p9Button('Exportar backup Pacific',()=>{const keys=['writer','sheets','slides','security-assets','security-incidents'];const data={};keys.forEach(k=>data[k]=P9Store.read(k,null));p9Download('pacific-workspace-backup.json',JSON.stringify({format:'pacific-native-backup-v1',createdAt:new Date().toISOString(),data},null,2),'application/json');})
+    ));
+  }
+};
+reg('pacific-writer',{title:'Documentos',icon:'📝',render:body=>P9Native.writer(body)});
+reg('pacific-sheets',{title:'Planilhas',icon:'📊',render:body=>P9Native.sheets(body)});
+reg('pacific-present',{title:'Apresentações',icon:'🖥️',render:body=>P9Native.slides(body)});
+reg('pacific-security',{title:'Segurança',icon:'🛡️',render:body=>P9Native.security(body)});
+reg('pacific-automation',{title:'Automações',icon:'🔁',render:body=>P9Native.automation(body)});
 reg('workspace-hub', {title:'Central de Aplicativos', icon:'🧭', render(body){
   body.innerHTML='';
   body.append(el('h3',{class:'app-h1'},'Central de Aplicativos'),
-    el('p',{class:'app-sub'},'Acesse os recursos Pacific, TwoSix e Nator em um único ambiente.'));
+    el('p',{class:'app-sub'},'Um único ambiente Pacific: produtividade, organização, comunicação e segurança.'));
   const grid=el('div',{class:'app-grid'});
   [
-    ['twosix-suite','🧩','TwoSix Suite','Escritório e produtividade'],
-    ['nator-workspace','🛡️','Nator Workspace','Ferramentas técnicas e segurança'],
+    ['pacific-writer','📝','Documentos','Criar e exportar textos'],
+    ['pacific-sheets','📊','Planilhas','Editar e exportar CSV'],
+    ['pacific-present','🖥️','Apresentações','Montar apresentações'],
+    ['pacific-security','🛡️','Segurança','Ativos e incidentes'],
+    ['pacific-automation','🔁','Automações','Rotinas seguras'],
     ['files','💽','Arquivos','Gestão de arquivos locais'],
     ['messenger','💬','Mensageiro','Comunicação'],
-    ['system','📟','Diagnóstico','Ferramentas do sistema'],
-    ['settings','⚙️','Configurações','Preferências do ambiente']
+    ['tasks','✅','Tarefas','Organize seu trabalho']
   ].forEach(([id,ico,title,desc])=>grid.append(el('button',{class:'app-tile',style:'border:1px solid var(--line);background:var(--pan2);min-height:104px',onclick:()=>openApp(id)},
     el('span',{},ico),el('b',{},title),el('small',{},desc))));
   grid.append(el('button',{class:'app-tile',style:'border:1px solid var(--line);background:var(--pan2);min-height:104px',onclick:openAI},
     el('span',{},'🤖'),el('b',{},'Assistente Pacific'),el('small',{},'Inteligência assistiva')));
   body.append(grid);
 }});
-
 
 // PACIFIC 8.5 — PAINEL UNIFICADO DO CLIENTE
 reg('dashboard', {title:'Painel Inicial', icon:'🏠', render(body){
@@ -1853,8 +1920,8 @@ reg('dashboard', {title:'Painel Inicial', icon:'🏠', render(body){
   );
   const launch=el('section',{class:'dash-launch'});
   const launchItems=[
-    ['twosix-suite','🧩','TwoSix Suite','Documentos e produtividade'],
-    ['nator-workspace','🛡️','Nator Workspace','Ferramentas técnicas'],
+    ['pacific-writer','📝','Documentos','Editor nativo'],
+    ['pacific-security','🛡️','Segurança','Ativos e incidentes'],
     ['messenger','💬','Mensagens','Comunicação'],
     ['files','💽','Arquivos','Seus arquivos'],
     ['tasks','✅','Tarefas','Organize seu trabalho'],
@@ -2731,7 +2798,7 @@ reg('about', {title:'Sobre', icon:'ℹ️', render(body){
     el('div',{style:'text-align:center;padding:16px 0'},
       el('div',{style:'width:100px;height:100px;margin:0 auto 16px;display:grid;place-items:center'}, el('div',{html: LOGO_SVG(100)})),
       el('h2',{style:'font-size:24px;margin-bottom:4px;background:linear-gradient(135deg,var(--acc2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent'}, PRODUCT),
-      el('p',{style:'font-size:10px;color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-bottom:16px'}, 'Alpha 2 · Stable & Secure'),
+      el('p',{style:'font-size:10px;color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-bottom:16px'}, 'Native Unified · Stable & Secure'),
       el('div',{style:'display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:20px'},
         el('span',{class:'chip gold'}, '⌘ Command'),
         el('span',{class:'chip ok'}, '🎤 Voice AI'),
@@ -3013,7 +3080,7 @@ function enterDesktop(){
     Cloud.init().then(ok => { updateCloudUI(); }).catch(()=>{});
   } else updateCloudUI();
   toast('🤖 Pressione ⌘K ou Ctrl+K · Assistente: Ctrl+I', 'ai', 5000);
-  pushNotif('Bem-vindo!', 'Pacific VIP OS 8.6 iniciado com sucesso.', 'ok');
+  pushNotif('Bem-vindo!', 'Pacific VIP OS 9.0 iniciado com sucesso.', 'ok');
 }
 function updateClock(){ const c = $('#clock'); if(c) c.textContent = now(); }
 function updateNet(){
@@ -3156,10 +3223,10 @@ window.PacificVIP = {
   openCmd, openBriefing, openShortcuts, exportData, openCloudConfig,
   State, store, DB, Cloud, Weather, Voice, toast, pushNotif, Crypto, Legal, LOGO_SVG, AI,
   author: AUTHOR, product: PRODUCT,
-  version: '8.0.0-alpha.1'
+  version: '9.0.0-native'
 };
 
-console.log('%c Pacific VIP OS 8.6 Google Login · Stable & Secure ', 'background:linear-gradient(135deg,#1e6fff,#00d4ff,#ffd700);color:#fff;font-weight:bold;padding:4px 10px;border-radius:4px;font-size:14px');
+console.log('%c Pacific VIP OS 9.0 Native Unified · Stable & Secure ', 'background:linear-gradient(135deg,#1e6fff,#00d4ff,#ffd700);color:#fff;font-weight:bold;padding:4px 10px;border-radius:4px;font-size:14px');
 console.log('%c Voice AI · Command Palette · Kanban · Cofre · Briefing · Notificações ', 'color:#ffd700;font-weight:bold');
 console.log('%c © 2026 Nailson Lima ', 'color:#8fb8cf');
 </script>

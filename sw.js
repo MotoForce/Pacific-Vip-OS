@@ -1,8 +1,7 @@
-/* Pacific VIP OS 8.6 — cache do shell e módulos locais. */
-const CACHE = 'pacific-vip-os-8-6-google-login';
+/* Pacific VIP OS 9.0 — cache do shell nativo. */
+const CACHE = 'pacific-vip-os-9-0-native-unified-r2';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
-  './modules/twosix.html', './modules/nator.html',
   './core/bootstrap.js', './core/module-registry.js', './core/security-audit.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'
 ];
