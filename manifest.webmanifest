@@ -1,9 +1,9 @@
 {
   "id": "./",
-  "name": "Pacific VIP OS 8.0 Alpha 2",
-  "short_name": "Pacific VIP",
-  "description": "Ambiente web modular Pacific VIP OS — versão Alpha 2.",
-  "start_url": "./index.html",
+  "name": "Pacific VIP OS 8.6 — Google Login",
+  "short_name": "Pacific VIP OS",
+  "description": "Ambiente integrado Pacific com TwoSix, Nator e autenticação Google.",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#04121c",

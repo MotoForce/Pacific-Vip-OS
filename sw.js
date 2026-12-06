@@ -1,6 +1,11 @@
-/* Pacific VIP OS 8.0 Alpha 2 — cache estático isolado; APIs e dados privados nunca são cacheados. */
-const CACHE = 'pacific-vip-os-8-alpha2-shell-v1';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './core/bootstrap.js', './core/module-registry.js', './core/security-audit.js', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'];
+/* Pacific VIP OS 8.6 — cache do shell e módulos locais. */
+const CACHE = 'pacific-vip-os-8-6-google-login';
+const SHELL = [
+  './', './index.html', './manifest.webmanifest',
+  './modules/twosix.html', './modules/nator.html',
+  './core/bootstrap.js', './core/module-registry.js', './core/security-audit.js',
+  './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'
+];
 const PRIVATE_PATHS = ['/auth/', '/rest/', '/realtime/', '/storage/', '/functions/', '/rpc/'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -30,7 +35,7 @@ self.addEventListener('fetch', event => {
     if (cached) return cached;
     try {
       const fresh = await fetch(req);
-      if (fresh.ok && url.pathname.match(/\.(?:js|css|png|svg|webmanifest|woff2?)$/i)) (await caches.open(CACHE)).put(req, fresh.clone()).catch(() => {});
+      if (fresh.ok && url.pathname.match(/\.(?:js|css|png|svg|webmanifest|woff2?|html)$/i)) (await caches.open(CACHE)).put(req, fresh.clone()).catch(() => {});
       return fresh;
     } catch { return Response.error(); }
   })());
