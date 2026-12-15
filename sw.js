@@ -1,5 +1,5 @@
-/* Pacific VIP OS 10.0 — cache do shell. Dados autenticados e APIs nunca são armazenados pelo SW. */
-const CACHE = 'pacific-vip-os-10-0-unified';
+/* Pacific VIP OS 10.1 — cache do shell. Dados autenticados e APIs nunca são armazenados pelo SW. */
+const CACHE = 'pacific-vip-os-10-1-inventory-native';
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './core/bootstrap.js', './core/module-registry.js', './core/security-audit.js',

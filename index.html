@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="author" content="Nailson Lima">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' https://esm.sh https://*.supabase.co; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https: wss: https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://ipapi.co https://api.openai.com https://api.groq.com https://generativelanguage.googleapis.com">
-<title>Pacific VIP OS 10.0 — Unified Platform · © 2026 Nailson Lima</title>
+<title>Pacific VIP OS 10.1 — Unified Platform · © 2026 Nailson Lima</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Ccircle cx='128' cy='128' r='120' fill='%230a2540'/%3E%3Cpath d='M88 74 L104 40 L118 66 L138 66 L152 40 L168 74 L162 82 L94 82 Z' fill='%23ffd700'/%3E%3Cpath d='M78 92 L78 200 L108 200 L108 176 L78 176 Z' fill='%231e6fff'/%3E%3Cpath d='M78 92 C78 92 108 92 148 92 C182 92 198 118 198 138 C198 158 182 176 148 176 L108 176 L108 152 C130 152 152 152 158 138 C162 128 158 116 148 114 C132 111 108 112 108 112 L108 92 Z' fill='%231e6fff'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -619,7 +619,7 @@ html,body{min-height:100%} body{min-height:100dvh}
 <div class="boot-ed">Native Unified · Stable & Secure</div>
 <div class="boot-text" id="bootText">Inicializando...</div>
 <div class="progress"><span id="bootBar"></span></div>
-<div class="boot-hint"><span>v10.0.0-unified-platform</span><span>·</span><span>Voice AI</span><span>·</span><span>Command</span><span>·</span><b>© Nailson Lima</b></div>
+<div class="boot-hint"><span>v10.1.0-inventory-native</span><span>·</span><span>Voice AI</span><span>·</span><span>Command</span><span>·</span><b>© Nailson Lima</b></div>
 </div>
 
 <div id="desktop" class="desktop hidden">
@@ -713,8 +713,8 @@ html,body{min-height:100%} body{min-height:100dvh}
 <script>
 "use strict";
 /* ============================================================
-   Pacific VIP OS 10.0 — Unified Platform · © 2026 Nailson Lima
-   Arquivo único · v10.0.0-unified-platform · Stable & Secure
+   Pacific VIP OS 10.1 — Unified Platform · © 2026 Nailson Lima
+   Arquivo único · v10.1.0-inventory-native · Stable & Secure
    ============================================================ */
 
 // ═══════════════════════════════════════════════════════════
@@ -726,7 +726,7 @@ const SUPABASE_KEY = 'sb_publishable_G_jbQLjCpqVYxSGT4LC7bw_9YBmjZWI'; // Publis
 // ═══════════════════════════════════════════════════════════
 
 const AUTHOR = 'Nailson Lima';
-const PRODUCT = 'Pacific VIP OS 10.0 — Unified Platform';
+const PRODUCT = 'Pacific VIP OS 10.1 — Unified Platform';
 const LEGAL_VERSION = '1.2';
 
 // ---------- HELPERS ----------
@@ -1939,6 +1939,13 @@ const P91={
   body.append(p9Panel('Backup e restauração','Exporte e restaure os dados locais dos módulos nativos.',p9Btn('Exportar backup completo',()=>{const keys=['writer','sheets','slides','security-assets','security-incidents','macros'];const data={};keys.forEach(k=>data[k]=P9Store.read(k,null));p9Download('pacific-native-backup.json',JSON.stringify({format:'pacific-native-backup-v2',createdAt:new Date().toISOString(),data},null,2),'application/json')}),p9Btn('Restaurar backup JSON',()=>{const f=el('input',{type:'file',accept:'.json,application/json'});f.onchange=async()=>{try{const obj=JSON.parse(await f.files[0].text());if(obj.format!=='pacific-native-backup-v2'||!obj.data)throw Error('Backup Pacific incompatível');Object.entries(obj.data).forEach(([k,v])=>{if(['writer','sheets','slides','security-assets','security-incidents','macros'].includes(k)&&v!==null)P9Store.write(k,v)});p9Status(status,'Backup restaurado. Reabra os aplicativos para atualizar.')}catch(e){p9Status(status,'Falha ao restaurar: '+e.message)}};f.click()}),status));
  }
 };
+reg('pacific-inventory',{title:'Pacific Inventory',icon:'📦',render(body){
+  body.innerHTML='<div class="app-sub">Carregando Pacific Inventory…</div>';
+  import('./modules/inventory.js').then(mod=>mod.mount(body)).catch(err=>{
+    body.innerHTML='<div class="app-sub" style="color:#ff7777">Falha ao iniciar o Inventário: '+String(err?.message||err)+'</div>';
+    console.error('Pacific Inventory:',err);
+  });
+}});
 reg('pacific-writer',{title:'Documentos',icon:'📝',render:b=>P91.writer(b)});
 reg('pacific-sheets',{title:'Planilhas',icon:'📊',render:b=>P91.sheets(b)});
 reg('pacific-present',{title:'Apresentações',icon:'🖥️',render:b=>P91.slides(b)});
@@ -3270,10 +3277,10 @@ window.PacificVIP = {
   openCmd, openBriefing, openShortcuts, exportData, openCloudConfig,
   State, store, DB, Cloud, Weather, Voice, toast, pushNotif, Crypto, Legal, LOGO_SVG, AI,
   author: AUTHOR, product: PRODUCT,
-  version: '10.0.0-unified-platform'
+  version: '10.1.0-inventory-native'
 };
 
-console.log('%c Pacific VIP OS 10.0 — Unified Platform · Stable & Secure ', 'background:linear-gradient(135deg,#1e6fff,#00d4ff,#ffd700);color:#fff;font-weight:bold;padding:4px 10px;border-radius:4px;font-size:14px');
+console.log('%c Pacific VIP OS 10.1 — Unified Platform · Stable & Secure ', 'background:linear-gradient(135deg,#1e6fff,#00d4ff,#ffd700);color:#fff;font-weight:bold;padding:4px 10px;border-radius:4px;font-size:14px');
 console.log('%c Voice AI · Command Palette · Kanban · Cofre · Briefing · Notificações ', 'color:#ffd700;font-weight:bold');
 console.log('%c © 2026 Nailson Lima ', 'color:#8fb8cf');
 </script>

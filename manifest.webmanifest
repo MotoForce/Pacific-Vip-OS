@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Pacific VIP OS 10.0 — Unified Platform",
+  "name": "Pacific VIP OS 10.1 — Unified Platform",
   "short_name": "Pacific VIP OS",
-  "description": "Ambiente único Pacific com produtividade, segurança, utilitários e recursos nativos integrados.",
+  "description": "Ambiente único Pacific com produtividade, segurança, utilitários e inventário nativo integrado.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

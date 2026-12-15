@@ -1,25 +1,20 @@
-# Pacific VIP OS 10.0 — Unified Platform
+# Pacific VIP OS 10.1 — Unified Platform + Pacific Inventory
 
-## Identidade
-- Produto: Pacific VIP OS
-- Release: 10.0.0-unified-platform
-- Base técnica: pacote 9.1 Feature Recovery fornecido nesta conversa
-- Projeto Supabase de referência no shell original: `xacuawtdrdqjoyxmkykg`
-- Idioma: pt-BR
+## Entrega
+Versão 10.1 integra o Inventário Digital Lima Virtual como módulo nativo em janela do Pacific, sem iframe e sem abrir um segundo aplicativo. O módulo reutiliza a interface e o contrato backend presentes no pacote do Inventário fornecido.
 
-## O que esta entrega efetivamente faz
-- Preserva o shell e os recursos existentes do pacote 9.1.
-- Mantém os namespaces de dados locais `pv70:` e `pacific9:` sem migração destrutiva.
-- Atualiza identidade de release, manifesto PWA e cache do Service Worker para 10.0.
-- Introduz catálogo e contratos de módulos, mantendo explícito que os módulos ainda residem no shell legado.
-- Organiza a estrutura de arquivos em `core/`, `modules/`, `assets/`, `supabase/` e `docs/`.
-- Mantém os recursos nativos no mesmo produto; não abre TwoSix/Nator como aplicativos externos.
+## Pacific Inventory
+- UI de inventário com busca, filtros e indicadores.
+- Cadastro/edição e gestão de softwares.
+- Arquivos, versões e histórico.
+- Upload e download pelo contrato `inventory-api`.
+- Arquivamento, exclusão para Lixeira, restauração e exclusão permanente.
+- Retenção de 30 dias conforme a implementação documentada.
+- Backend próprio preservado: Supabase `piagfpnjiwpngbikkkfp`, Edge Function `inventory-api` versão 6.
+- Acesso por conta e regras de licença permanecem delegados ao backend existente.
 
-## Limites importantes
-Esta é uma **consolidação de release e fundação modular**, não uma alegação de que todas as fases futuras foram integralmente implementadas. Sincronização cloud dos módulos recuperados, serviço de IA compartilhado, enforcement comercial centralizado e extração completa de cada módulo ainda não estão implementados/homologados. Não há migrações SQL nem Edge Functions fictícias neste pacote.
+## Preservação de dados
+Nenhum dado foi copiado, movido, renomeado ou apagado. O Pacific Inventory acessa o mesmo backend e os mesmos registros do Inventário anterior. A referência Supabase do shell principal Pacific continua separada (`xacuawtdrdqjoyxmkykg`). Não misturar os dois projetos.
 
-## Publicação
-Hospede a pasta completa em HTTPS. Preserve a hierarquia de diretórios. Configure o provedor Google OAuth e URLs de redirecionamento no Supabase já utilizado pelo ambiente correto. Não publique chaves secretas no frontend.
-
-## QA
-Consulte `docs/QA_10.0.md`, `docs/ARCHITECTURE.md`, `docs/SECURITY.md` e `docs/RELEASE_HISTORY.md`.
+## Limites e homologação
+O README da implementação Inventário V3.0 informa que testes autenticados com duas contas, upload/download real, restauração, retenção de 30 dias e exclusão permanente ainda precisavam ser concluídos. A integração nativa não substitui esses testes. A versão 10.1 é candidata à homologação, não certificada para produção.
