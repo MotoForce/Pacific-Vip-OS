@@ -1,0 +1,26 @@
+name: Pacific quality checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, 'valuation/**']
+
+permissions:
+  contents: read
+
+jobs:
+  structural-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test module maturity audit
+        run: node --experimental-default-type=module --test tests/*.test.mjs
+      - name: Check JavaScript module syntax
+        run: |
+          for file in core/*.js modules/*.js; do
+            node --experimental-default-type=module --check "$file"
+          done
