@@ -2,6 +2,7 @@ import { registerModule, listModules } from './module-registry.js';
 import { runSecurityAudit } from './security-audit.js';
 import { PACIFIC_RELEASE } from './release-manifest.js';
 import { getModuleCatalog } from './module-catalog.js';
+import { auditModuleCatalog } from './maturity-audit.js';
 
 const legacy = window.PacificVIP;
 registerModule('legacy-shell', { title: 'Núcleo legado', status: legacy ? 'connected' : 'unavailable' });
@@ -23,12 +24,14 @@ for (const descriptor of getModuleCatalog()) {
 }
 
 const report = runSecurityAudit(legacy);
+const maturityReport = auditModuleCatalog(getModuleCatalog(), listModules());
 const platform = Object.freeze({
   product: PACIFIC_RELEASE.product,
   version: PACIFIC_RELEASE.version,
   channel: PACIFIC_RELEASE.channel,
   modules: listModules,
-  securityReport: () => runSecurityAudit(window.PacificVIP)
+  securityReport: () => runSecurityAudit(window.PacificVIP),
+  maturityReport: () => maturityReport
 });
 window.PacificVIPPlatform = platform;
 // Compatibilidade retroativa com integrações que utilizam o nome anterior.
