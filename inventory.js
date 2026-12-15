@@ -430,7 +430,7 @@ sessionUI(session);if(session)await load();
   body.append(style, root);
   const teardown = () => { try { sb.auth.onAuthStateChange(() => {}); } catch {} };
   
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.99.0';
+
 
 const SUPABASE_URL = 'https://piagfpnjiwpngbikkkfp.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_G7GV4Yox1KkbjZtjnYxFAQ_kzo9V05a';
