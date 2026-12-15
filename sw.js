@@ -2,7 +2,7 @@
 const CACHE = 'pacific-vip-os-10-2-0-maturity-hardening';
 const SHELL = [
   './', './index.html', './inventory.js', './manifest.webmanifest',
-  './core/bootstrap.js', './core/module-registry.js', './core/module-catalog.js',
+  './core/bootstrap.js', './core/module-registry.js', './core/module-catalog.js', './core/maturity-audit.js',
   './core/security-audit.js', './core/release-manifest.js', './core/storage-contract.js',
   './modules/inventory-descriptor.js', './modules/writer.js', './modules/sheets.js',
   './modules/present.js', './modules/security.js', './modules/automation.js',
