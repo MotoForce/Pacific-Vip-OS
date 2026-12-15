@@ -1,0 +1,79 @@
+{
+  "product": "Pacific VIP OS",
+  "version": "10.1.0-inventory-native",
+  "release_date": "2026-12-14",
+  "base": "10.0 Unified Platform",
+  "supabase_reference_project": "xacuawtdrdqjoyxmkykg",
+  "architecture": "single-shell; legacy core retained; modular release contracts introduced",
+  "modules": [
+    {
+      "id": "writer",
+      "name": "Pacific Writer",
+      "status": "implemented-in-shell",
+      "persistence": "localStorage pacific9 namespace"
+    },
+    {
+      "id": "sheets",
+      "name": "Pacific Sheets",
+      "status": "implemented-in-shell",
+      "persistence": "localStorage pacific9 namespace"
+    },
+    {
+      "id": "present",
+      "name": "Pacific Present",
+      "status": "implemented-in-shell",
+      "persistence": "localStorage pacific9 namespace"
+    },
+    {
+      "id": "macro-studio",
+      "name": "Macro Studio",
+      "status": "implemented-in-shell",
+      "safety": "procedural routines only; no arbitrary code execution"
+    },
+    {
+      "id": "security-desk",
+      "name": "Security Desk",
+      "status": "implemented-in-shell",
+      "scope": "local inventory, basic risk labels and incidents; not EDR/SIEM"
+    },
+    {
+      "id": "utilities",
+      "name": "Utilities",
+      "status": "implemented-in-shell",
+      "scope": "SafeMath calculator and local clock"
+    },
+    {
+      "id": "cloud-sync",
+      "name": "Cloud synchronization",
+      "status": "not-implemented",
+      "reason": "requires schema/RLS audit and user confirmation of Supabase target"
+    },
+    {
+      "id": "intelligence-core",
+      "name": "Pacific Intelligence Core",
+      "status": "not-implemented-as-shared-service",
+      "reason": "no secure server proxy/service validated"
+    },
+    {
+      "id": "commercial-entitlements",
+      "name": "Central license enforcement",
+      "status": "not-validated",
+      "reason": "requires backend policy and authenticated account tests"
+    },
+    {
+      "id": "inventory",
+      "name": "Pacific Inventory",
+      "status": "integrated-as-native-window",
+      "backend": "Supabase piagfpnjiwpngbikkkfp / inventory-api v6 per supplied implementation README",
+      "data_migration": "none; original backend and records remain in place"
+    }
+  ],
+  "gates": {
+    "static_qa": "passed: JavaScript syntax, JSON, integration invariants",
+    "browser_qa": "pending",
+    "oauth_production": "pending",
+    "rls_and_backend": "pending",
+    "security_review": "pending",
+    "inventory_live_tests": "pending: two authenticated accounts, uploads/downloads, restore and 30-day retention"
+  }
+}
