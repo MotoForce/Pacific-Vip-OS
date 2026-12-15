@@ -1,8 +1,8 @@
 {
   "product": "Pacific VIP OS",
-  "version": "10.0.0-unified-platform",
+  "version": "10.1.0-inventory-native",
   "release_date": "2026-12-14",
-  "base": "9.1 Feature Recovery",
+  "base": "10.0 Unified Platform",
   "supabase_reference_project": "xacuawtdrdqjoyxmkykg",
   "architecture": "single-shell; legacy core retained; modular release contracts introduced",
   "modules": [
@@ -59,13 +59,21 @@
       "name": "Central license enforcement",
       "status": "not-validated",
       "reason": "requires backend policy and authenticated account tests"
+    },
+    {
+      "id": "inventory",
+      "name": "Pacific Inventory",
+      "status": "integrated-as-native-window",
+      "backend": "Supabase piagfpnjiwpngbikkkfp / inventory-api v6 per supplied implementation README",
+      "data_migration": "none; original backend and records remain in place"
     }
   ],
   "gates": {
-    "static_qa": "to be run in this package",
+    "static_qa": "passed: JavaScript syntax, JSON, integration invariants",
     "browser_qa": "pending",
     "oauth_production": "pending",
     "rls_and_backend": "pending",
-    "security_review": "pending"
+    "security_review": "pending",
+    "inventory_live_tests": "pending: two authenticated accounts, uploads/downloads, restore and 30-day retention"
   }
 }

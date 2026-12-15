@@ -1,6 +1,6 @@
 export const PACIFIC_RELEASE = Object.freeze({
   product: 'Pacific VIP OS',
-  version: '10.0.0-unified-platform',
+  version: '10.1.0-inventory-native',
   channel: 'stable-candidate',
-  base: '9.1 Feature Recovery'
+  base: '10.0 Unified Platform'
 });
