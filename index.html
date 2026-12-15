@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="author" content="Nailson Lima">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' https://esm.sh https://*.supabase.co; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https: wss: https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com https://ipapi.co https://api.openai.com https://api.groq.com https://generativelanguage.googleapis.com">
-<title>Pacific VIP OS 9.0 Native Unified · © 2026 Nailson Lima</title>
+<title>Pacific VIP OS 10.0 — Unified Platform · © 2026 Nailson Lima</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Ccircle cx='128' cy='128' r='120' fill='%230a2540'/%3E%3Cpath d='M88 74 L104 40 L118 66 L138 66 L152 40 L168 74 L162 82 L94 82 Z' fill='%23ffd700'/%3E%3Cpath d='M78 92 L78 200 L108 200 L108 176 L78 176 Z' fill='%231e6fff'/%3E%3Cpath d='M78 92 C78 92 108 92 148 92 C182 92 198 118 198 138 C198 158 182 176 148 176 L108 176 L108 152 C130 152 152 152 158 138 C162 128 158 116 148 114 C132 111 108 112 108 112 L108 92 Z' fill='%231e6fff'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -531,13 +531,31 @@ html,body{min-height:100%} body{min-height:100dvh}
 .p9-slide-list,.p9-list{display:grid;gap:8px}.p9-slide-preview,.p9-list-item{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--pan)}
 .p9-slide-preview{min-height:120px}.p9-list-item{display:flex;flex-direction:column;gap:4px}.p9-list-item span{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
 @media(max-width:640px){.p9-panel{padding:12px}.p9-actions>.btn{flex:1 1 130px}.p9-editor{min-height:220px}}
+
+/* Pacific 9.1 — recuperação de recursos nativos */
+.p91-panel{background:var(--pan2);border:1px solid var(--line);border-radius:15px;padding:16px;display:flex;flex-direction:column;gap:10px;max-width:100%}
+.p91-panel h3{margin:0;font-size:18px}.p91-toolbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.p91-muted{font-size:12px;color:var(--muted)}.p91-rich{min-height:320px;padding:14px;overflow:auto;background:var(--pan);line-height:1.55}
+.p91-rich:focus{outline:2px solid var(--accent)}.p91-formula{display:flex;gap:8px;align-items:center}.p91-formula input{flex:1;min-width:80px}
+.p91-grid-wrap{width:100%;overflow:auto;max-height:420px;border:1px solid var(--line);border-radius:10px}
+.p91-sheet{border-collapse:collapse;min-width:100%;font-size:13px}.p91-sheet th{position:sticky;top:0;background:var(--pan3);z-index:1;padding:5px;border:1px solid var(--line);min-width:38px}
+.p91-sheet td{border:1px solid var(--line);padding:0;min-width:92px}.p91-sheet td input{width:100%;min-width:85px;border:0;background:transparent;color:var(--txt);padding:7px;outline:none}
+.p91-sheet td.selected{outline:2px solid var(--accent);outline-offset:-2px}.p91-slide-list,.p91-list{display:flex;gap:6px;flex-wrap:wrap}
+.p91-slide-edit,.p91-record,.p91-slide-card{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--pan);display:flex;flex-direction:column;gap:8px}
+.p91-stage{padding:12px;background:var(--pan3);border-radius:12px}.p91-slide-card{min-height:160px;justify-content:center;text-align:center;background:linear-gradient(135deg,var(--pan),var(--pan3))}
+.p91-present{position:fixed;inset:0;z-index:99999;background:#061624;color:white;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:24px}
+.p91-present-card{width:min(90vw,1000px);min-height:55vh;border:1px solid #47738a;border-radius:18px;padding:8vw;display:flex;flex-direction:column;justify-content:center;text-align:center;background:#0d2c40}
+.p91-calc-display{font-size:28px;font-weight:700;text-align:right;padding:14px;background:var(--pan);border-radius:10px;overflow-wrap:anywhere}
+.p91-calc-grid{display:grid;grid-template-columns:repeat(4,minmax(48px,1fr));gap:6px}.p91-calc-grid button{min-height:42px}
+@media(max-width:640px){.p91-panel{padding:11px}.p91-rich{min-height:240px}.p91-formula{flex-wrap:wrap}.p91-toolbar .btn{flex:1 1 115px}}
+
 </style>
 </head>
 <body>
 
 <section id="legalGate" class="legal-gate hidden">
 <div class="card">
-<div class="brand"><div class="mark" id="legalLogo"></div><div><b>Pacific VIP OS 9.0</b><small>Termos e Privacidade</small></div></div>
+<div class="brand"><div class="mark" id="legalLogo"></div><div><b>Pacific VIP OS 9.1</b><small>Termos e Privacidade</small></div></div>
 <h2>Aceite obrigatório</h2>
 <p>Antes de usar, leia e aceite os documentos legais.</p>
 <div class="legal-buttons"><button id="btnTerms">📄 Termos</button><button id="btnPrivacy">🔒 Privacidade</button></div>
@@ -550,7 +568,7 @@ html,body{min-height:100%} body{min-height:100dvh}
 
 <section id="setup" class="setup hidden">
 <div class="card">
-<div class="brand"><div class="mark" id="setupLogo"></div><div><b>Pacific VIP OS 9.0</b><small>Configuração inicial</small></div></div>
+<div class="brand"><div class="mark" id="setupLogo"></div><div><b>Pacific VIP OS 9.1</b><small>Configuração inicial</small></div></div>
 <div id="setupP1">
 <h2>Bem-vindo</h2>
 <p>Sistema operacional web com <strong>IA com voz</strong>, Command Palette, Kanban, cofre de senhas e mais.</p>
@@ -601,12 +619,12 @@ html,body{min-height:100%} body{min-height:100dvh}
 <div class="boot-ed">Native Unified · Stable & Secure</div>
 <div class="boot-text" id="bootText">Inicializando...</div>
 <div class="progress"><span id="bootBar"></span></div>
-<div class="boot-hint"><span>v9.0.0-native</span><span>·</span><span>Voice AI</span><span>·</span><span>Command</span><span>·</span><b>© Nailson Lima</b></div>
+<div class="boot-hint"><span>v10.0.0-unified-platform</span><span>·</span><span>Voice AI</span><span>·</span><span>Command</span><span>·</span><b>© Nailson Lima</b></div>
 </div>
 
 <div id="desktop" class="desktop hidden">
 <header class="topbar">
-<div class="top-brand"><div class="mark" id="topLogo"></div><b>Pacific VIP</b><small>OS 9.0</small></div>
+<div class="top-brand"><div class="mark" id="topLogo"></div><b>Pacific VIP</b><small>OS 9.1</small></div>
 <div class="top-status">
 <div class="pill hide-sm" id="savePill"><span class="dot" id="saveDot"></span><span id="saveTxt">Salvo</span></div>
 <div class="pill hide-sm"><span class="dot" id="netDot"></span><span id="netTxt">Online</span></div>
@@ -619,7 +637,7 @@ html,body{min-height:100%} body{min-height:100dvh}
 <main id="desktopArea" class="desktop-area"></main>
 <div class="widgets" id="widgets"></div>
 <section id="startMenu" class="start-menu hidden">
-<div class="start-head"><div><strong id="startUser">Usuário</strong><small>Pacific VIP OS 9.0</small></div><button id="powerBtn">⏻</button></div>
+<div class="start-head"><div><strong id="startUser">Usuário</strong><small>Pacific VIP OS 9.1</small></div><button id="powerBtn">⏻</button></div>
 <input id="searchApps" class="search" placeholder="Pesquisar...  (⌘K)">
 <div id="appGrid" class="app-grid"></div>
 <div class="start-bottom">
@@ -695,8 +713,8 @@ html,body{min-height:100%} body{min-height:100dvh}
 <script>
 "use strict";
 /* ============================================================
-   Pacific VIP OS 9.0 Native Unified · © 2026 Nailson Lima
-   Arquivo único · v9.0.0-native · Stable & Secure
+   Pacific VIP OS 10.0 — Unified Platform · © 2026 Nailson Lima
+   Arquivo único · v10.0.0-unified-platform · Stable & Secure
    ============================================================ */
 
 // ═══════════════════════════════════════════════════════════
@@ -708,7 +726,7 @@ const SUPABASE_KEY = 'sb_publishable_G_jbQLjCpqVYxSGT4LC7bw_9YBmjZWI'; // Publis
 // ═══════════════════════════════════════════════════════════
 
 const AUTHOR = 'Nailson Lima';
-const PRODUCT = 'Pacific VIP OS 9.0 Native Unified';
+const PRODUCT = 'Pacific VIP OS 10.0 — Unified Platform';
 const LEGAL_VERSION = '1.2';
 
 // ---------- HELPERS ----------
@@ -1798,112 +1816,141 @@ function reg(id, def){ Apps[id] = def; }
 
 
 
-// PACIFIC VIP OS 9.0 — INTEGRAÇÃO NATIVA (SEM APLICATIVOS EXTERNOS/IFRAMES)
-const P9Store = {
-  read(key, fallback){ try { const v=JSON.parse(localStorage.getItem('pacific9:'+key)); return v===null?fallback:(v??fallback); } catch { return fallback; } },
-  write(key, value){ localStorage.setItem('pacific9:'+key, JSON.stringify(value)); }
+// PACIFIC VIP OS 9.1 — RECUPERAÇÃO NATIVA DE FUNCIONALIDADES AVANÇADAS
+const P9Store={
+ read(k,f){try{const v=JSON.parse(localStorage.getItem('pacific9:'+k));return v==null?f:v}catch{return f}},
+ write(k,v){localStorage.setItem('pacific9:'+k,JSON.stringify(v))}
 };
-function p9Download(name, content, type='text/plain;charset=utf-8'){
-  const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+function p9Download(name,content,type='text/plain;charset=utf-8'){
+ const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
 }
-function p9Field(label, value, placeholder, rows=4){
-  return el('label',{class:'p9-field'},el('span',{},label),el('textarea',{class:'input',rows,placeholder,value:value||''}));
-}
-function p9Button(label, fn, cls='btn'){
-  return el('button',{class:cls,type:'button',onclick:fn},label);
-}
-function p9Panel(title, description, ...children){
-  return el('section',{class:'p9-panel'},el('h3',{},title),el('p',{class:'app-sub'},description),...children);
-}
-function p9Status(node, message){ if(node) node.textContent=message; }
-const P9Native={
-  writer(body){
-    body.innerHTML='';
-    const saved=P9Store.read('writer',{title:'Documento sem título',content:''});
-    const title=el('input',{class:'input',value:saved.title,placeholder:'Título do documento'});
-    const editor=el('textarea',{class:'input p9-editor',rows:18,placeholder:'Escreva seu documento...'});editor.value=saved.content;
-    const status=el('small',{class:'p9-muted'},'Salvamento local automático ao clicar em Salvar.');
-    body.append(p9Panel('Pacific Writer','Editor de texto nativo do Pacific, incorporando o fluxo de documentos do TwoSix e Nator.',title,editor,
-      el('div',{class:'p9-actions'},
-        p9Button('Salvar',()=>{P9Store.write('writer',{title:title.value||'Documento sem título',content:editor.value});p9Status(status,'Documento salvo neste dispositivo.');}),
-        p9Button('Exportar TXT',()=>p9Download((title.value||'documento')+'.txt',editor.value)),
-        p9Button('Exportar HTML',()=>p9Download((title.value||'documento')+'.html','<!doctype html><meta charset="utf-8"><title>'+String(title.value).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</title><article style="font:16px/1.6 system-ui;max-width:850px;margin:40px auto;white-space:pre-wrap">'+editor.value.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</article>','text/html;charset=utf-8'))
-      ),status));
-  },
-  sheets(body){
-    body.innerHTML='';
-    const initial=P9Store.read('sheets',{csv:'Item;Quantidade;Observação\nExemplo;1;Editar esta linha'});
-    const area=el('textarea',{class:'input p9-editor',rows:15});area.value=initial.csv;
-    const status=el('small',{class:'p9-muted'},'Formato CSV simples separado por ponto e vírgula.');
-    const preview=el('div',{class:'p9-table-wrap'});
-    function draw(){preview.innerHTML='';const rows=area.value.split(/\r?\n/).filter(Boolean).slice(0,100);const table=el('table',{class:'p9-table'});rows.forEach((line,i)=>{const tr=el('tr');line.split(';').slice(0,12).forEach(cell=>tr.append(el(i===0?'th':'td',{},cell)));table.append(tr)});preview.append(table)}
-    body.append(p9Panel('Pacific Sheets','Planilhas leves com edição tabular, importação e exportação CSV.',area,el('div',{class:'p9-actions'},
-      p9Button('Atualizar prévia',draw),p9Button('Salvar',()=>{P9Store.write('sheets',{csv:area.value});p9Status(status,'Planilha salva localmente.');}),p9Button('Exportar CSV',()=>p9Download('pacific-planilha.csv',area.value,'text/csv;charset=utf-8')),
-      p9Button('Importar CSV',()=>{const input=document.createElement('input');input.type='file';input.accept='.csv,text/csv';input.onchange=async()=>{if(input.files[0]){area.value=(await input.files[0].text()).slice(0,500000);draw();p9Status(status,'CSV carregado. Revise os dados antes de salvar.')}};input.click();})
-    ),preview,status));draw();
-  },
-  slides(body){
-    body.innerHTML='';
-    let slides=P9Store.read('slides',[{title:'Apresentação Pacific',body:'Apresente sua ideia aqui.'}]);
-    const list=el('div',{class:'p9-slide-list'}),preview=el('div',{class:'p9-slide-preview'});
-    function render(){list.innerHTML='';preview.innerHTML='';slides.forEach((s,i)=>{list.append(p9Button((i+1)+'. '+(s.title||'Slide sem título'),()=>edit(i),'btn btn-ghost'));});if(slides.length){preview.append(el('h2',{},slides[0].title),el('p',{},slides[0].body));}}
-    function edit(i){const s=slides[i];const t=el('input',{class:'input',value:s.title,placeholder:'Título'}),b=el('textarea',{class:'input',rows:6});b.value=s.body;const status=el('small',{class:'p9-muted'},'');const save=p9Button('Aplicar alterações',()=>{slides[i]={title:t.value,body:b.value};P9Store.write('slides',slides);render();p9Status(status,'Slide salvo.');});preview.innerHTML='';preview.append(el('h3',{},'Editar slide '+(i+1)),t,b,save,status);}
-    body.append(p9Panel('Pacific Present','Criador nativo de apresentações em cartões, com edição e exportação JSON.',list,preview,el('div',{class:'p9-actions'},
-      p9Button('Novo slide',()=>{slides.push({title:'Novo slide',body:''});P9Store.write('slides',slides);render();edit(slides.length-1);}),
-      p9Button('Exportar apresentação',()=>p9Download('pacific-apresentacao.json',JSON.stringify({format:'pacific-slides-v1',slides},null,2),'application/json')),
-      p9Button('Salvar',()=>{P9Store.write('slides',slides);render();})
-    )));render();
-  },
-  security(body){
-    body.innerHTML='';
-    const assets=P9Store.read('security-assets',[]),incidents=P9Store.read('security-incidents',[]);
-    const name=el('input',{class:'input',placeholder:'Ativo / equipamento / sistema'}),owner=el('input',{class:'input',placeholder:'Responsável / setor'});
-    const assetList=el('div',{class:'p9-list'}),incidentTitle=el('input',{class:'input',placeholder:'Título do incidente'}),incidentDesc=el('textarea',{class:'input',rows:3,placeholder:'Descrição, evidências e ações tomadas'}),incidentList=el('div',{class:'p9-list'}),status=el('small',{class:'p9-muted'},'Registros armazenados localmente neste dispositivo.');
-    function refresh(){assetList.innerHTML='';assets.forEach(a=>assetList.append(el('div',{class:'p9-list-item'},el('b',{},a.name),el('span',{},a.owner||'Sem responsável'))));incidentList.innerHTML='';incidents.forEach(a=>incidentList.append(el('div',{class:'p9-list-item'},el('b',{},a.title),el('span',{},a.description))));}
-    body.append(p9Panel('Pacific Security Desk','Inventário básico de ativos e registro de incidentes inspirado nos fluxos operacionais do Nator. Não executa comandos nem realiza varredura de rede.',
-      el('h4',{},'Inventário de ativos'),name,owner,p9Button('Adicionar ativo',()=>{if(!name.value.trim())return p9Status(status,'Informe o nome do ativo.');assets.push({name:name.value.trim(),owner:owner.value.trim(),createdAt:new Date().toISOString()});P9Store.write('security-assets',assets);name.value='';owner.value='';refresh();}),
-      assetList,el('hr'),el('h4',{},'Registro de incidente'),incidentTitle,incidentDesc,p9Button('Registrar incidente',()=>{if(!incidentTitle.value.trim())return p9Status(status,'Informe o título do incidente.');incidents.unshift({title:incidentTitle.value.trim(),description:incidentDesc.value.trim(),createdAt:new Date().toISOString()});P9Store.write('security-incidents',incidents);incidentTitle.value='';incidentDesc.value='';refresh();}),
-      incidentList,el('div',{class:'p9-actions'},p9Button('Exportar inventário e incidentes',()=>p9Download('pacific-security-backup.json',JSON.stringify({assets,incidents,exportedAt:new Date().toISOString()},null,2),'application/json'))),status));refresh();
-  },
-  automation(body){
-    body.innerHTML='';
-    const catalog=[
-      ['Backup de dados locais','Exporta os dados nativos deste espaço em JSON.'],
-      ['Verificação de integridade','Exibe um checklist manual de validação do ambiente.'],
-      ['Rotina de resposta','Registra etapas recomendadas para análise de incidentes.']
-    ];
-    const output=el('div',{class:'p9-list'});
-    catalog.forEach(([name,desc])=>output.append(el('div',{class:'p9-list-item'},el('b',{},name),el('span',{},desc))));
-    body.append(p9Panel('Pacific Automations','Catálogo seguro de rotinas assistidas. Macros arbitrárias e execução de comandos do Nator não são importadas nem executadas.',
-      output,p9Button('Exportar backup Pacific',()=>{const keys=['writer','sheets','slides','security-assets','security-incidents'];const data={};keys.forEach(k=>data[k]=P9Store.read(k,null));p9Download('pacific-workspace-backup.json',JSON.stringify({format:'pacific-native-backup-v1',createdAt:new Date().toISOString(),data},null,2),'application/json');})
-    ));
-  }
-};
-reg('pacific-writer',{title:'Documentos',icon:'📝',render:body=>P9Native.writer(body)});
-reg('pacific-sheets',{title:'Planilhas',icon:'📊',render:body=>P9Native.sheets(body)});
-reg('pacific-present',{title:'Apresentações',icon:'🖥️',render:body=>P9Native.slides(body)});
-reg('pacific-security',{title:'Segurança',icon:'🛡️',render:body=>P9Native.security(body)});
-reg('pacific-automation',{title:'Automações',icon:'🔁',render:body=>P9Native.automation(body)});
-reg('workspace-hub', {title:'Central de Aplicativos', icon:'🧭', render(body){
+function p9Btn(label,fn,cls='btn'){return el('button',{class:cls,type:'button',onclick:fn},label)}
+function p9Panel(title,desc,...children){return el('section',{class:'p91-panel'},el('h3',{},title),el('p',{class:'app-sub'},desc),...children)}
+function p9Status(n,t){if(n)n.textContent=t}
+function p9SanitizeHTML(source){const doc=new DOMParser().parseFromString(String(source),'text/html');doc.querySelectorAll('script,style,iframe,object,embed,link,meta,form').forEach(n=>n.remove());doc.body.querySelectorAll('*').forEach(n=>[...n.attributes].forEach(a=>{const k=a.name.toLowerCase(),v=a.value.trim().toLowerCase();if(k.startsWith('on')||(k==='href'||k==='src'||k==='xlink:href')&&(v.startsWith('javascript:')||v.startsWith('data:text/html')))n.removeAttribute(a.name)}));return doc.body.innerHTML}
+const P91={
+ writer(body){
   body.innerHTML='';
-  body.append(el('h3',{class:'app-h1'},'Central de Aplicativos'),
-    el('p',{class:'app-sub'},'Um único ambiente Pacific: produtividade, organização, comunicação e segurança.'));
-  const grid=el('div',{class:'app-grid'});
-  [
-    ['pacific-writer','📝','Documentos','Criar e exportar textos'],
-    ['pacific-sheets','📊','Planilhas','Editar e exportar CSV'],
-    ['pacific-present','🖥️','Apresentações','Montar apresentações'],
-    ['pacific-security','🛡️','Segurança','Ativos e incidentes'],
-    ['pacific-automation','🔁','Automações','Rotinas seguras'],
-    ['files','💽','Arquivos','Gestão de arquivos locais'],
-    ['messenger','💬','Mensageiro','Comunicação'],
-    ['tasks','✅','Tarefas','Organize seu trabalho']
-  ].forEach(([id,ico,title,desc])=>grid.append(el('button',{class:'app-tile',style:'border:1px solid var(--line);background:var(--pan2);min-height:104px',onclick:()=>openApp(id)},
-    el('span',{},ico),el('b',{},title),el('small',{},desc))));
-  grid.append(el('button',{class:'app-tile',style:'border:1px solid var(--line);background:var(--pan2);min-height:104px',onclick:openAI},
-    el('span',{},'🤖'),el('b',{},'Assistente Pacific'),el('small',{},'Inteligência assistiva')));
-  body.append(grid);
+  const saved=P9Store.read('writer',{title:'Documento sem título',html:'<h1>Meu documento</h1><p>Comece a escrever...</p>'});
+  const title=el('input',{class:'input',value:saved.title,placeholder:'Título do documento'});
+  const toolbar=el('div',{class:'p91-toolbar'});
+  const editor=el('div',{class:'input p91-rich',contenteditable:'true','aria-label':'Editor de documentos'});editor.innerHTML=saved.html;
+  const status=el('small',{class:'p91-muted'},'Edição rica local. Salve para persistir neste dispositivo.');
+  const cmds=[['Negrito','bold'],['Itálico','italic'],['Sublinhado','underline'],['Título','formatBlock:H1'],['Subtítulo','formatBlock:H2'],['Parágrafo','formatBlock:P'],['Lista','insertUnorderedList'],['Lista numerada','insertOrderedList'],['Desfazer','undo'],['Refazer','redo']];
+  cmds.forEach(([label,cmd])=>toolbar.append(p9Btn(label,()=>{editor.focus();if(cmd.startsWith('formatBlock:'))document.execCommand('formatBlock',false,cmd.split(':')[1]);else document.execCommand(cmd,false,null)},'btn btn-sm btn-ghost')));
+  const save=()=>{P9Store.write('writer',{title:title.value||'Documento sem título',html:editor.innerHTML,updatedAt:new Date().toISOString()});p9Status(status,'Documento salvo localmente.')};
+  body.append(p9Panel('Pacific Writer — Editor avançado','Formatação rica, títulos, listas, desfazer/refazer, localizar/substituir e exportação.',title,toolbar,editor,
+   el('div',{class:'p91-toolbar'},
+    p9Btn('Salvar',save),p9Btn('Exportar HTML',()=>p9Download((title.value||'documento')+'.html','<!doctype html><meta charset="utf-8"><title>'+title.value.replace(/[&<>"]/g,'')+'</title>'+editor.innerHTML,'text/html;charset=utf-8')),
+    p9Btn('Exportar TXT',()=>p9Download((title.value||'documento')+'.txt',editor.innerText)),
+    p9Btn('Imprimir / PDF',()=>{const w=window.open('','_blank');if(w){w.document.write('<meta charset="utf-8"><title>'+title.value.replace(/[&<>"]/g,'')+'</title>'+editor.innerHTML);w.document.close();w.print()}}),
+    p9Btn('Importar HTML/TXT',()=>{const f=document.createElement('input');f.type='file';f.accept='.html,.htm,.txt';f.onchange=async()=>{const file=f.files[0];if(!file)return;const t=await file.text();editor.innerHTML=/\.html?$/i.test(file.name)?p9SanitizeHTML(t):'<p>'+t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</p>';p9Status(status,'Arquivo importado; revise e salve.');};f.click()}),
+    p9Btn('Localizar / substituir',()=>{const a=prompt('Texto a localizar:');if(a===null||!a)return;const b=prompt('Substituir por:','');if(b===null)return;const walker=document.createTreeWalker(editor,NodeFilter.SHOW_TEXT);let n,count=0;while(n=walker.nextNode()){if(n.nodeValue.includes(a)){n.nodeValue=n.nodeValue.split(a).join(b);count++}}p9Status(status,`${count} trecho(s) atualizado(s). Salve para persistir.`)})
+   ),status));
+ },
+ sheets(body){
+  body.innerHTML='';
+  let data=P9Store.read('sheets',{name:'Planilha 1',rows:[['Produto','Quantidade','Preço','Total'],['Item A','2','15','=B2*C2'],['Item B','3','20','=B3*C3'],['','','','']]});
+  if(!Array.isArray(data.rows))data={name:'Planilha 1',rows:[['','','','']]};
+  let selected={r:0,c:0};
+  const name=el('input',{class:'input',value:data.name||'Planilha 1',placeholder:'Nome da planilha'});
+  const formula=el('input',{class:'input',placeholder:'Valor ou fórmula (ex.: =B2*C2)'});
+  const grid=el('div',{class:'p91-grid-wrap'}),status=el('small',{class:'p91-muted'},'Fórmulas compatíveis: +, -, *, /, SUM, AVERAGE, MIN, MAX e referências A1.');
+  const letters=n=>{let s='';for(n++;n;n=Math.floor((n-1)/26))s=String.fromCharCode(65+(n-1)%26)+s;return s};
+  function cellVal(r,c,stack=[]){
+   const raw=String(data.rows[r]?.[c]??'');
+   if(!raw.startsWith('='))return raw;
+   const key=r+':'+c;if(stack.includes(key))return '#CICLO';
+   try{
+    let expr=raw.slice(1);
+    const colNum=letters=>{let n=0;for(const ch of letters.toUpperCase())n=n*26+ch.charCodeAt(0)-64;return n-1};
+    expr=expr.replace(/(SUM|AVERAGE|MIN|MAX)\(([A-Z]+[1-9]\d*):([A-Z]+[1-9]\d*)\)/gi,(_,fn,a,b)=>{
+      const ma=a.toUpperCase().match(/^([A-Z]+)(\d+)$/),mb=b.toUpperCase().match(/^([A-Z]+)(\d+)$/);
+      const c1=colNum(ma[1]),c2=colNum(mb[1]),r1=+ma[2]-1,r2=+mb[2]-1,nums=[];
+      for(let rr=Math.min(r1,r2);rr<=Math.max(r1,r2);rr++)for(let cc=Math.min(c1,c2);cc<=Math.max(c1,c2);cc++)nums.push(Number(cellVal(rr,cc,[...stack,key]))||0);
+      return fn.toUpperCase()==='SUM'?nums.reduce((x,y)=>x+y,0):fn.toUpperCase()==='AVERAGE'?nums.reduce((x,y)=>x+y,0)/(nums.length||1):fn.toUpperCase()==='MIN'?Math.min(...nums):Math.max(...nums);
+    });
+    expr=expr.replace(/([A-Z]+[1-9]\d*)/gi,m=>{const mt=m.toUpperCase().match(/^([A-Z]+)(\d+)$/);const v=cellVal(+mt[2]-1,colNum(mt[1]),[...stack,key]);return Number(v)||0});
+    expr=expr.replace(/(SUM|AVERAGE|MIN|MAX)\(([^()]*)\)/gi,(_,fn,args)=>{const nums=args.split(/[;,]/).map(x=>Number(x.trim())||0);return fn.toUpperCase()==='SUM'?nums.reduce((a,b)=>a+b,0):fn.toUpperCase()==='AVERAGE'?nums.reduce((a,b)=>a+b,0)/(nums.length||1):fn.toUpperCase()==='MIN'?Math.min(...nums):Math.max(...nums)});
+    if(!/^[\d\s.+\-*/()%]+$/.test(expr))return '#FÓRMULA';
+    const v=SafeMath.evaluate(expr);return Number.isFinite(v)?String(Number(v.toFixed(8))):'#ERRO';
+   }catch{return '#ERRO'}
+  }
+  function render(){
+   grid.innerHTML='';const maxCols=Math.max(4,...data.rows.map(r=>r.length));const table=el('table',{class:'p91-sheet'});
+   const head=el('tr');head.append(el('th',{},''));for(let c=0;c<maxCols;c++)head.append(el('th',{},letters(c)));table.append(head);
+   data.rows.forEach((row,r)=>{const tr=el('tr');tr.append(el('th',{},String(r+1)));for(let c=0;c<maxCols;c++){const raw=String(row[c]??'');const td=el('td',{class:selected.r===r&&selected.c===c?'selected':''});const inp=el('input',{value:cellVal(r,c),title:raw, 'aria-label':letters(c)+(r+1),onfocus:()=>{selected={r,c};formula.value=String(data.rows[r]?.[c]??'');renderSelection()},onchange:e=>{data.rows[r][c]=e.target.value;formula.value=e.target.value;render()}});td.append(inp);tr.append(td)}table.append(tr)});grid.append(table);
+  }
+  function renderSelection(){grid.querySelectorAll('td').forEach((td,i)=>td.classList.toggle('selected',Math.floor(i/Math.max(1,Math.max(4,...data.rows.map(r=>r.length))))===selected.r&&i%Math.max(1,Math.max(4,...data.rows.map(r=>r.length)))===selected.c))}
+  const apply=()=>{if(!data.rows[selected.r])data.rows[selected.r]=[];data.rows[selected.r][selected.c]=formula.value;render()};
+  const save=()=>{P9Store.write('sheets',{name:name.value,rows:data.rows,updatedAt:new Date().toISOString()});p9Status(status,'Planilha salva neste dispositivo.')};
+  const csvExport=()=>{const csv=data.rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');p9Download((name.value||'planilha')+'.csv','\uFEFF'+csv,'text/csv;charset=utf-8')};
+  const actions=el('div',{class:'p91-toolbar'},
+   p9Btn('Aplicar valor/fórmula',apply),p9Btn('+ Linha',()=>{data.rows.push(Array(Math.max(4,...data.rows.map(r=>r.length))).fill(''));render()}),
+   p9Btn('+ Coluna',()=>{data.rows.forEach(r=>r.push(''));render()}),p9Btn('AutoSoma',()=>{const r=data.rows.length;const c=selected.c;data.rows.push([]);data.rows[r][c]=`=SUM(${letters(c)}1:${letters(c)}${r})`;render()}),
+   p9Btn('Ordenar A–Z',()=>{if(data.rows.length>2){const c=selected.c,head=data.rows[0];data.rows=[head,...data.rows.slice(1).sort((a,b)=>String(a[c]??'').localeCompare(String(b[c]??''),'pt-BR',{numeric:true}))];render()}}),
+   p9Btn('Localizar/substituir',()=>{const q=prompt('Localizar:');if(!q)return;const v=prompt('Substituir por:','')??'';let n=0;data.rows.forEach(r=>r.forEach((x,i)=>{if(String(x).includes(q)){r[i]=String(x).split(q).join(v);n++}}));render();p9Status(status,`${n} célula(s) atualizada(s).`)}),
+   p9Btn('Importar CSV',()=>{const f=el('input',{type:'file',accept:'.csv,text/csv'});f.onchange=async()=>{const file=f.files[0];if(!file)return;const t=(await file.text()).replace(/^\uFEFF/,'');const lines=t.split(/\r?\n/).filter(x=>x.length);const delim=(lines[0].match(/;/g)||[]).length>=(lines[0].match(/,/g)||[]).length?';':',';data.rows=lines.map(line=>{const cells=[];let cur='',q=false;for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'&&line[i+1]==='"'){cur+='"';i++}else if(ch==='"')q=!q;else if(ch===delim&&!q){cells.push(cur);cur=''}else cur+=ch}cells.push(cur);return cells});render();p9Status(status,'CSV importado. Salve para manter.')};f.click()}),
+   p9Btn('Exportar CSV',csvExport),p9Btn('Salvar',save)
+  );
+  body.append(p9Panel('Pacific Sheets — Planilhas avançadas','Grade editável, fórmulas básicas, referências de células, AutoSoma, ordenação, localizar/substituir e CSV.',name,el('div',{class:'p91-formula'},el('b',{},'fx'),formula,p9Btn('Aplicar',apply)),actions,grid,status));render();
+ },
+ slides(body){
+  body.innerHTML='';
+  let slides=P9Store.read('slides',[{title:'Apresentação Pacific',body:'Apresente sua ideia aqui.',theme:'blue'}]);let active=0;
+  const list=el('div',{class:'p91-slide-list'}),editor=el('div',{class:'p91-slide-edit'}),stage=el('div',{class:'p91-stage'});const status=el('small',{class:'p91-muted'},'Apresentação salva localmente.');
+  function paint(){
+   list.innerHTML='';slides.forEach((s,i)=>list.append(el('button',{class:'btn btn-sm '+(i===active?'':'btn-ghost'),onclick:()=>{active=i;paint()}},`${i+1}. ${s.title||'Slide sem título'}`)));
+   editor.innerHTML='';if(!slides[active])return;const s=slides[active],t=el('input',{class:'input',value:s.title||'',placeholder:'Título'}),b=el('textarea',{class:'input',rows:7});b.value=s.body||'';
+   editor.append(el('b',{},'Editar slide '+(active+1)),t,b,el('div',{class:'p91-toolbar'},p9Btn('Aplicar',()=>{s.title=t.value;s.body=b.value;paint()}),p9Btn('Duplicar',()=>{slides.splice(active+1,0,{...s});active++;paint()}),p9Btn('Excluir',()=>{if(slides.length>1){slides.splice(active,1);active=Math.max(0,active-1);paint()}}),p9Btn('↑ Mover',()=>{if(active>0){[slides[active-1],slides[active]]=[slides[active],slides[active-1]];active--;paint()}}),p9Btn('↓ Mover',()=>{if(active<slides.length-1){[slides[active+1],slides[active]]=[slides[active],slides[active+1]];active++;paint()}})));
+   stage.innerHTML='';stage.append(el('div',{class:'p91-slide-card'},el('h2',{},s.title||''),el('p',{},s.body||'')));
+  }
+  body.append(p9Panel('Pacific Present — Apresentações','Múltiplos slides, duplicação, exclusão, reordenação, salvamento e modo de apresentação.',list,editor,stage,el('div',{class:'p91-toolbar'},p9Btn('+ Slide',()=>{slides.push({title:'Novo slide',body:''});active=slides.length-1;paint()}),p9Btn('Salvar',()=>{P9Store.write('slides',slides);p9Status(status,'Apresentação salva.') }),p9Btn('Apresentar',()=>{let i=0;const overlay=el('div',{class:'p91-present'},el('button',{class:'btn',onclick:()=>overlay.remove()},'Fechar'),el('div',{class:'p91-present-card'},el('h1',{},slides[0]?.title||''),el('p',{},slides[0]?.body||'')),p9Btn('Anterior',()=>show(-1)),p9Btn('Próximo',()=>show(1)));function show(d){i=(i+d+slides.length)%slides.length;overlay.querySelector('.p91-present-card').innerHTML='';overlay.querySelector('.p91-present-card').append(el('h1',{},slides[i].title),el('p',{},slides[i].body))}body.append(overlay)}),p9Btn('Exportar JSON',()=>p9Download('pacific-slides.json',JSON.stringify(slides,null,2),'application/json'))),status));paint();
+ },
+ security(body){
+  body.innerHTML='';let assets=P9Store.read('security-assets',[]),incidents=P9Store.read('security-incidents',[]);
+  const asset=el('input',{class:'input',placeholder:'Ativo / equipamento / sistema'}),owner=el('input',{class:'input',placeholder:'Responsável / setor'}),risk=el('select',{class:'input'},el('option',{value:'Baixo'},'Baixo'),el('option',{value:'Médio'},'Médio'),el('option',{value:'Alto'},'Alto'));
+  const title=el('input',{class:'input',placeholder:'Título do incidente'}),desc=el('textarea',{class:'input',rows:3,placeholder:'Descrição, evidências e providências'}),aList=el('div',{class:'p91-list'}),iList=el('div',{class:'p91-list'}),status=el('small',{class:'p91-muted'},'Registros locais neste dispositivo.');
+  function render(){aList.innerHTML='';assets.forEach((x,i)=>aList.append(el('div',{class:'p91-record'},el('b',{},x.name),el('span',{},`${x.owner||'Sem responsável'} • Risco ${x.risk}`),p9Btn('Excluir',()=>{assets.splice(i,1);save();render()},'btn btn-sm btn-ghost'))));iList.innerHTML='';incidents.forEach(x=>iList.append(el('div',{class:'p91-record'},el('b',{},x.title),el('span',{},x.description),el('small',{},new Date(x.createdAt).toLocaleString('pt-BR')))))}
+  const save=()=>{P9Store.write('security-assets',assets);P9Store.write('security-incidents',incidents);p9Status(status,'Registros salvos localmente.')};
+  body.append(p9Panel('Pacific Security Desk','Inventário, classificação simples de risco, histórico de incidentes e exportação de evidências.',el('h4',{},'Inventário de ativos'),asset,owner,risk,p9Btn('Adicionar ativo',()=>{if(!asset.value.trim())return;assets.push({name:asset.value.trim(),owner:owner.value.trim(),risk:risk.value,createdAt:new Date().toISOString()});save();asset.value='';owner.value='';render()}),aList,el('hr'),el('h4',{},'Incidentes'),title,desc,p9Btn('Registrar incidente',()=>{if(!title.value.trim())return;incidents.unshift({title:title.value.trim(),description:desc.value.trim(),createdAt:new Date().toISOString()});save();title.value='';desc.value='';render()}),iList,p9Btn('Exportar evidências JSON',()=>p9Download('pacific-security-evidence.json',JSON.stringify({assets,incidents,exportedAt:new Date().toISOString()},null,2),'application/json')),status));render();
+ },
+ macros(body){
+  body.innerHTML='';let macros=P9Store.read('macros',[]),recording=null;
+  const name=el('input',{class:'input',placeholder:'Nome da rotina'}),description=el('textarea',{class:'input',rows:3,placeholder:'Objetivo e procedimento da rotina'}),list=el('div',{class:'p91-list'}),status=el('small',{class:'p91-muted'},'Rotinas armazenadas localmente. Não executam código arbitrário nem comandos no sistema.');
+  function paint(){list.innerHTML='';macros.forEach((m,i)=>list.append(el('div',{class:'p91-record'},el('b',{},m.name),el('span',{},m.description),el('small',{},`${(m.steps||[]).length} etapas • ${m.updatedAt||''}`),p9Btn('Ver etapas',()=>alert((m.steps||[]).map((x,j)=>`${j+1}. ${x}`).join('\n')||'Sem etapas')),p9Btn('Excluir',()=>{macros.splice(i,1);save();paint()},'btn btn-sm btn-ghost'))))}
+  const save=()=>{P9Store.write('macros',macros);p9Status(status,'Rotinas salvas localmente.')};
+  body.append(p9Panel('Pacific Macro Studio','Crie procedimentos reutilizáveis com etapas aprovadas. Execução de shell, JavaScript arbitrário e ações remotas permanecem desabilitadas por segurança.',name,description,
+   p9Btn('Criar rotina',()=>{if(!name.value.trim())return p9Status(status,'Informe o nome da rotina.');macros.push({name:name.value.trim(),description:description.value.trim(),steps:['Confirmar autorização e escopo','Executar a tarefa manualmente no aplicativo correspondente','Verificar resultado e registrar evidência'],updatedAt:new Date().toLocaleString('pt-BR')});save();paint();name.value='';description.value=''}),
+   p9Btn('Exportar macros JSON',()=>p9Download('pacific-macros.json',JSON.stringify(macros,null,2),'application/json')),
+   p9Btn('Importar macros JSON',()=>{const f=el('input',{type:'file',accept:'.json,application/json'});f.onchange=async()=>{try{const data=JSON.parse(await f.files[0].text());if(!Array.isArray(data)||data.some(x=>!x||typeof x.name!=='string'||!Array.isArray(x.steps)))throw Error('Formato inválido');macros.push(...data.slice(0,100));save();paint()}catch(e){p9Status(status,'Importação recusada: '+e.message)}};f.click()}),list,status));paint();
+ },
+ utilities(body){
+  body.innerHTML='';const display=el('div',{class:'p91-calc-display'},'0');let expr='';
+  const keys=['7','8','9','÷','4','5','6','×','1','2','3','−','0','.','=','+','C','⌫','(',')'];
+  const grid=el('div',{class:'p91-calc-grid'});
+  function update(){display.textContent=expr||'0'}
+  keys.forEach(k=>grid.append(p9Btn(k,()=>{if(k==='C')expr='';else if(k==='⌫')expr=expr.slice(0,-1);else if(k==='='){try{const safe=expr.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');if(!/^[\d+\-*/().\s]+$/.test(safe))throw Error();expr=String(SafeMath.evaluate(safe))}catch{expr='Erro'}}else expr+=({'+':' +','−':'-','×':'*','÷':'/'}[k]??k);update()},'btn btn-sm')));
+  const time=el('strong',{},new Date().toLocaleTimeString('pt-BR'));
+  body.append(p9Panel('Utilitários Pacific','Calculadora segura por expressão numérica e relógio local.',display,grid,time,p9Btn('Atualizar relógio',()=>time.textContent=new Date().toLocaleTimeString('pt-BR'))));
+ },
+ backup(body){
+  body.innerHTML='';const status=el('small',{class:'p91-muted'},'Backup dos dados dos módulos nativos P9. Não inclui automaticamente o banco Supabase.');
+  body.append(p9Panel('Backup e restauração','Exporte e restaure os dados locais dos módulos nativos.',p9Btn('Exportar backup completo',()=>{const keys=['writer','sheets','slides','security-assets','security-incidents','macros'];const data={};keys.forEach(k=>data[k]=P9Store.read(k,null));p9Download('pacific-native-backup.json',JSON.stringify({format:'pacific-native-backup-v2',createdAt:new Date().toISOString(),data},null,2),'application/json')}),p9Btn('Restaurar backup JSON',()=>{const f=el('input',{type:'file',accept:'.json,application/json'});f.onchange=async()=>{try{const obj=JSON.parse(await f.files[0].text());if(obj.format!=='pacific-native-backup-v2'||!obj.data)throw Error('Backup Pacific incompatível');Object.entries(obj.data).forEach(([k,v])=>{if(['writer','sheets','slides','security-assets','security-incidents','macros'].includes(k)&&v!==null)P9Store.write(k,v)});p9Status(status,'Backup restaurado. Reabra os aplicativos para atualizar.')}catch(e){p9Status(status,'Falha ao restaurar: '+e.message)}};f.click()}),status));
+ }
+};
+reg('pacific-writer',{title:'Documentos',icon:'📝',render:b=>P91.writer(b)});
+reg('pacific-sheets',{title:'Planilhas',icon:'📊',render:b=>P91.sheets(b)});
+reg('pacific-present',{title:'Apresentações',icon:'🖥️',render:b=>P91.slides(b)});
+reg('pacific-security',{title:'Segurança',icon:'🛡️',render:b=>P91.security(b)});
+reg('pacific-automation',{title:'Automações',icon:'🔁',render:b=>P91.macros(b)});
+reg('pacific-utilities',{title:'Utilitários',icon:'🧮',render:b=>P91.utilities(b)});
+reg('pacific-backup',{title:'Backup e restauração',icon:'💾',render:b=>P91.backup(b)});
+reg('workspace-hub',{title:'Central de Aplicativos',icon:'🧭',render(body){
+ body.innerHTML='';body.append(el('h3',{class:'app-h1'},'Central de Aplicativos'),el('p',{class:'app-sub'},'Um único ambiente Pacific com ferramentas nativas.'));
+ const grid=el('div',{class:'app-grid'});
+ [['pacific-writer','📝','Documentos','Editor rico'],['pacific-sheets','📊','Planilhas','Fórmulas e CSV'],['pacific-present','🖥️','Apresentações','Slides e apresentação'],['pacific-security','🛡️','Segurança','Ativos e incidentes'],['pacific-automation','🔁','Macro Studio','Rotinas seguras'],['pacific-utilities','🧮','Calculadora','Utilitários'],['pacific-backup','💾','Backup','Exportar e restaurar'],['files','💽','Arquivos','Arquivos locais'],['messenger','💬','Mensageiro','Comunicação'],['tasks','✅','Tarefas','Organização']].forEach(([id,ico,t,d])=>grid.append(el('button',{class:'app-tile',style:'border:1px solid var(--line);background:var(--pan2);min-height:104px',onclick:()=>openApp(id)},el('span',{},ico),el('b',{},t),el('small',{},d))));
+ grid.append(el('button',{class:'app-tile',onclick:openAI},el('span',{},'🤖'),el('b',{},'Assistente Pacific'),el('small',{},'Inteligência assistiva')));body.append(grid);
 }});
 
 // PACIFIC 8.5 — PAINEL UNIFICADO DO CLIENTE
@@ -2932,7 +2979,7 @@ function makeResize(win){
 // ═══════════════════════════════════════════════════════════
 //   DESKTOP
 // ═══════════════════════════════════════════════════════════
-const ORDER = ['dashboard','twosix-suite','nator-workspace','workspace-hub','messenger','files','notes','tasks','kanban','habits','passwords','markdown','calculator','calendar','clock','weather','terminal','system','settings','legal','help','about'];
+const ORDER = ['dashboard','workspace-hub','messenger','files','notes','tasks','kanban','habits','passwords','markdown','calculator','calendar','clock','weather','terminal','system','settings','legal','help','about'];
 function buildDesktop(){
   const a = $('#desktopArea'); if(!a) return; a.innerHTML = '';
   ORDER.forEach(id => {
@@ -3080,7 +3127,7 @@ function enterDesktop(){
     Cloud.init().then(ok => { updateCloudUI(); }).catch(()=>{});
   } else updateCloudUI();
   toast('🤖 Pressione ⌘K ou Ctrl+K · Assistente: Ctrl+I', 'ai', 5000);
-  pushNotif('Bem-vindo!', 'Pacific VIP OS 9.0 iniciado com sucesso.', 'ok');
+  pushNotif('Bem-vindo!', 'Pacific VIP OS 9.1 iniciado com sucesso.', 'ok');
 }
 function updateClock(){ const c = $('#clock'); if(c) c.textContent = now(); }
 function updateNet(){
@@ -3223,10 +3270,10 @@ window.PacificVIP = {
   openCmd, openBriefing, openShortcuts, exportData, openCloudConfig,
   State, store, DB, Cloud, Weather, Voice, toast, pushNotif, Crypto, Legal, LOGO_SVG, AI,
   author: AUTHOR, product: PRODUCT,
-  version: '9.0.0-native'
+  version: '10.0.0-unified-platform'
 };
 
-console.log('%c Pacific VIP OS 9.0 Native Unified · Stable & Secure ', 'background:linear-gradient(135deg,#1e6fff,#00d4ff,#ffd700);color:#fff;font-weight:bold;padding:4px 10px;border-radius:4px;font-size:14px');
+console.log('%c Pacific VIP OS 10.0 — Unified Platform · Stable & Secure ', 'background:linear-gradient(135deg,#1e6fff,#00d4ff,#ffd700);color:#fff;font-weight:bold;padding:4px 10px;border-radius:4px;font-size:14px');
 console.log('%c Voice AI · Command Palette · Kanban · Cofre · Briefing · Notificações ', 'color:#ffd700;font-weight:bold');
 console.log('%c © 2026 Nailson Lima ', 'color:#8fb8cf');
 </script>

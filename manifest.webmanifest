@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Pacific VIP OS 9.0 — Native Unified",
-  "short_name": "Pacific VIP OS 9.0",
-  "description": "Workspace único Pacific com produtividade, segurança e autenticação Google.",
+  "name": "Pacific VIP OS 10.0 — Unified Platform",
+  "short_name": "Pacific VIP OS",
+  "description": "Ambiente único Pacific com produtividade, segurança, utilitários e recursos nativos integrados.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
