@@ -1894,10 +1894,13 @@ const P91={
   const formula=el('input',{class:'input',placeholder:'Valor ou fórmula (ex.: =B2*C2)'});
   const grid=el('div',{class:'p91-grid-wrap'}),status=el('small',{class:'p91-muted'},'Fórmulas compatíveis: +, -, *, /, SUM, AVERAGE, MIN, MAX e referências A1.');
   const letters=n=>{let s='';for(n++;n;n=Math.floor((n-1)/26))s=String.fromCharCode(65+(n-1)%26)+s;return s};
+  let formulaCache = new Map();
   function cellVal(r,c,stack=[]){
+   const cacheKey=r+':'+c;
+   if(stack.length===0 && formulaCache.has(cacheKey)) return formulaCache.get(cacheKey);
    const raw=String(data.rows[r]?.[c]??'');
    if(!raw.startsWith('='))return raw;
-   const key=r+':'+c;if(stack.includes(key))return '#CICLO';
+   const key=cacheKey;if(stack.includes(key))return '#CICLO';
    try{
     let expr=raw.slice(1);
     const colNum=letters=>{let n=0;for(const ch of letters.toUpperCase())n=n*26+ch.charCodeAt(0)-64;return n-1};
@@ -1910,13 +1913,14 @@ const P91={
     expr=expr.replace(/([A-Z]+[1-9]\d*)/gi,m=>{const mt=m.toUpperCase().match(/^([A-Z]+)(\d+)$/);const v=cellVal(+mt[2]-1,colNum(mt[1]),[...stack,key]);return Number(v)||0});
     expr=expr.replace(/(SUM|AVERAGE|MIN|MAX)\(([^()]*)\)/gi,(_,fn,args)=>{const nums=args.split(/[;,]/).map(x=>Number(x.trim())||0);return fn.toUpperCase()==='SUM'?nums.reduce((a,b)=>a+b,0):fn.toUpperCase()==='AVERAGE'?nums.reduce((a,b)=>a+b,0)/(nums.length||1):fn.toUpperCase()==='MIN'?Math.min(...nums):Math.max(...nums)});
     if(!/^[\d\s.+\-*/()%]+$/.test(expr))return '#FÓRMULA';
-    const v=SafeMath.evaluate(expr);return Number.isFinite(v)?String(Number(v.toFixed(8))):'#ERRO';
+    const v=SafeMath.evaluate(expr);const result=Number.isFinite(v)?String(Number(v.toFixed(8))):'#ERRO';if(stack.length===0)formulaCache.set(cacheKey,result);return result;
    }catch{return '#ERRO'}
   }
   function render(){
-   grid.innerHTML='';const maxCols=Math.max(4,...data.rows.map(r=>r.length));const table=el('table',{class:'p91-sheet'});
+   formulaCache = new Map();
+   const fragment=document.createDocumentFragment();const maxCols=Math.max(4,...data.rows.map(r=>r.length));const table=el('table',{class:'p91-sheet'});
    const head=el('tr');head.append(el('th',{},''));for(let c=0;c<maxCols;c++)head.append(el('th',{},letters(c)));table.append(head);
-   data.rows.forEach((row,r)=>{const tr=el('tr');tr.append(el('th',{},String(r+1)));for(let c=0;c<maxCols;c++){const raw=String(row[c]??'');const td=el('td',{class:selected.r===r&&selected.c===c?'selected':''});const inp=el('input',{value:cellVal(r,c),title:raw, 'aria-label':letters(c)+(r+1),onfocus:()=>{selected={r,c};formula.value=String(data.rows[r]?.[c]??'');renderSelection()},onchange:e=>{data.rows[r][c]=e.target.value;formula.value=e.target.value;render()}});td.append(inp);tr.append(td)}table.append(tr)});grid.append(table);
+   data.rows.forEach((row,r)=>{const tr=el('tr');tr.append(el('th',{},String(r+1)));for(let c=0;c<maxCols;c++){const raw=String(row[c]??'');const td=el('td',{class:selected.r===r&&selected.c===c?'selected':'','data-cell':r+':'+c});const inp=el('input',{value:cellVal(r,c),title:raw, 'aria-label':letters(c)+(r+1),onfocus:()=>{selected={r,c};formula.value=String(data.rows[r]?.[c]??'');renderSelection()},onchange:e=>{data.rows[r][c]=e.target.value;formula.value=e.target.value;render()}});td.append(inp);tr.append(td)}table.append(tr)});grid.append(table);
   }
   function renderSelection(){grid.querySelectorAll('td').forEach((td,i)=>td.classList.toggle('selected',Math.floor(i/Math.max(1,Math.max(4,...data.rows.map(r=>r.length))))===selected.r&&i%Math.max(1,Math.max(4,...data.rows.map(r=>r.length)))===selected.c))}
   const apply=()=>{if(!data.rows[selected.r])data.rows[selected.r]=[];data.rows[selected.r][selected.c]=formula.value;render()};
