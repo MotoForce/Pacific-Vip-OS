@@ -1,6 +1,6 @@
 {
   "product": "Pacific VIP OS",
-  "version": "10.1.0-inventory-native",
+  "version": "10.1.1-mobile-text-fix",
   "release_date": "2026-12-14",
   "base": "10.0 Unified Platform",
   "supabase_reference_project": "xacuawtdrdqjoyxmkykg",
@@ -69,8 +69,8 @@
     }
   ],
   "gates": {
-    "static_qa": "passed: JavaScript syntax, JSON, integration invariants",
-    "browser_qa": "pending",
+    "static_qa": "pending final run",
+    "browser_qa": "pending real Android and desktop verification",
     "oauth_production": "pending",
     "rls_and_backend": "pending",
     "security_review": "pending",
