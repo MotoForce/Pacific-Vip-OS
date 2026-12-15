@@ -12,5 +12,5 @@ export function runSecurityAudit(app = window.PacificVIP) {
   const key = (() => { try { return sessionStorage.getItem('pv72:ai-key'); } catch { return null; } })();
   checks.push({ id: 'ai-key-session', label: 'Chave de IA', ok: !key, severity: key ? 'warning' : 'ok', detail: key ? 'Há uma chave de provedor na sessão do navegador; scripts da página podem acessá-la. Para produção, use proxy de servidor.' : 'Nenhuma chave de IA encontrada na sessão atual.' });
   checks.push({ id: 'messenger-e2ee', label: 'Mensageiro E2EE', ok: false, severity: 'warning', detail: 'E2EE ainda não implementada nesta Alpha. O chat cloud 7.3 não deve ser tratado como ponta a ponta criptografado.' });
-  return { version: '8.0.0-alpha.1', generatedAt: new Date().toISOString(), checks, summary: { total: checks.length, attention: checks.filter(x => !x.ok).length } };
+  return { version: '10.0.0-unified-platform', generatedAt: new Date().toISOString(), checks, summary: { total: checks.length, attention: checks.filter(x => !x.ok).length } };
 }
