@@ -22,10 +22,10 @@ self.addEventListener('fetch', event => {
     event.respondWith((async () => {
       try {
         const fresh = await fetch(req);
-        if (fresh.ok) (await caches.open(CACHE)).put('./index.html','./inventory.js', fresh.clone()).catch(() => {});
+        if (fresh.ok) { const cache = await caches.open(CACHE); await cache.put('./index.html', fresh.clone()); }
         return fresh;
       } catch {
-        return (await caches.match(req)) || (await caches.match('./index.html','./inventory.js')) || Response.error();
+        return (await caches.match(req)) || (await caches.match('./index.html')) || Response.error();
       }
     })());
     return;
