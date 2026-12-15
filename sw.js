@@ -1,7 +1,7 @@
 /* Pacific VIP OS 10.1 — cache do shell. Dados autenticados e APIs nunca são armazenados pelo SW. */
-const CACHE = 'pacific-vip-os-10-1-inventory-native';
+const CACHE = 'pacific-vip-os-10-1-1-mobile-text-fix';
 const SHELL = [
-  './', './index.html', './manifest.webmanifest',
+  './', './index.html','./inventory.js', './manifest.webmanifest',
   './core/bootstrap.js', './core/module-registry.js', './core/security-audit.js',
   './core/release-manifest.js', './core/storage-contract.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'
@@ -22,10 +22,10 @@ self.addEventListener('fetch', event => {
     event.respondWith((async () => {
       try {
         const fresh = await fetch(req);
-        if (fresh.ok) (await caches.open(CACHE)).put('./index.html', fresh.clone()).catch(() => {});
+        if (fresh.ok) (await caches.open(CACHE)).put('./index.html','./inventory.js', fresh.clone()).catch(() => {});
         return fresh;
       } catch {
-        return (await caches.match(req)) || (await caches.match('./index.html')) || Response.error();
+        return (await caches.match(req)) || (await caches.match('./index.html','./inventory.js')) || Response.error();
       }
     })());
     return;

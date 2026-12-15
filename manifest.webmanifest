@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Pacific VIP OS 10.1 — Unified Platform",
-  "short_name": "Pacific VIP OS",
-  "description": "Ambiente único Pacific com produtividade, segurança, utilitários e inventário nativo integrado.",
+  "name": "Pacific VIP OS 10.1.1 — Mobile & Inventory Fix",
+  "short_name": "Pacific VIP",
+  "description": "Pacific VIP OS com interface móvel corrigida e módulo Pacific Inventory integrado.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
