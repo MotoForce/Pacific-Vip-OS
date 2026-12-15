@@ -63,3 +63,32 @@ Auditoria estática do repositório MotoForce/Pacific-Vip-OS, com inspeção de 
 A branch melhora rastreabilidade, registro modular e preparação offline do shell. Ela não conclui a extração dos módulos legados, sincronização em nuvem, E2EE, pentest, homologação de backend ou validação comercial. O estado correto é RELEASE CANDIDATA / HOMOLOGAÇÃO PENDENTE, não produção certificada.
 
 A meta de valuation de R$ 300.000 permanece uma meta de negócio. Para sustentá-la, recomenda-se comprovar receita recorrente aproximada de R$ 6.250 a R$ 10.000 por mês, dependendo do múltiplo negociado, além de retenção, margem, baixo risco operacional e documentação de propriedade intelectual. Esses valores são cenários e não garantias.
+
+## Segunda rodada — auditoria de funções e desempenho (15/12/2026)
+
+### Achados adicionais confirmados por inspeção de código
+1. **Pacific Sheets:** cada alteração reconstruía toda a tabela e a seleção percorria todas as células. Fórmulas dependentes podiam recalcular repetidamente os mesmos valores durante uma renderização.
+2. **Writer:** conteúdo importado HTML passa por sanitização antes de entrar no editor; ainda requer testes de casos maliciosos e validação de links/atributos em exportação. Não considerar a sanitização como auditoria de segurança completa.
+3. **Present:** renderiza novamente lista, editor e palco ao alterar slide. Adequado a apresentações pequenas; precisa de teste de volume antes de prometer escalabilidade.
+4. **Security Desk, Macro Studio, Notes e suíte local:** registros são armazenados no dispositivo via prefixo pacific9; não existe sincronização cloud geral declarada pelo contrato de armazenamento.
+5. **Backup nativo:** inclui writer, sheets, slides, security-assets, security-incidents e macros. Não representa backup integral do shell legado nem dos dados Supabase.
+6. **Chave de IA:** diagnóstico detecta chave na sessionStorage e alerta que scripts da página podem acessá-la; arquitetura de proxy backend continua pendente.
+
+### Otimização implementada
+- Pacific Sheets agora utiliza cache de resultados de fórmulas durante cada renderização, evitando repetir cálculos idênticos na mesma passagem.
+- A seleção da célula deixou de percorrer todas as células; atualiza somente a célula anterior e a nova.
+- A tabela é montada em DocumentFragment e substituída de uma vez, reduzindo alterações intermediárias no DOM.
+- Cache de fórmulas é reiniciado a cada renderização para evitar resultados obsoletos após edição.
+
+### Limites e validação
+A otimização foi aplicada no código-fonte da branch candidata. Não foram executados benchmark em navegador, teste com planilhas grandes, profiling de memória, testes automatizados E2E ou comparação de tempo antes/depois. Portanto, não há percentual de ganho declarado.
+A seleção usa atributos de coordenadas numéricas gerados internamente. Ainda devem ser testados volumes grandes e células com fórmulas encadeadas e cíclicas.
+
+### Próximos bloqueadores de maturidade
+- Sync Engine cloud com fila, idempotência, resolução de conflitos, backup e rollback.
+- Proxy backend de IA e gestão segura de segredos.
+- Testes de importação/exportação e sanitização do Writer.
+- Teste de carga/volume do Sheets e Present.
+- Testes de isolamento e permissões do Inventory com duas contas.
+- Revisão Supabase por função e política; não aplicar correções globais sem análise de impacto.
+- Testes reais de instalação PWA e operação offline.
