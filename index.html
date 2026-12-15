@@ -592,7 +592,7 @@ html,body{max-width:100%;overflow-x:hidden}
 
 <section id="legalGate" class="legal-gate hidden">
 <div class="card">
-<div class="brand"><div class="mark" id="legalLogo"></div><div><b>Pacific VIP OS 9.1</b><small>Termos e Privacidade</small></div></div>
+<div class="brand"><div class="mark" id="legalLogo"></div><div><b>Pacific VIP OS 10.2.0</b><small>Termos e Privacidade</small></div></div>
 <h2>Aceite obrigatório</h2>
 <p>Antes de usar, leia e aceite os documentos legais.</p>
 <div class="legal-buttons"><button id="btnTerms">📄 Termos</button><button id="btnPrivacy">🔒 Privacidade</button></div>
@@ -605,7 +605,7 @@ html,body{max-width:100%;overflow-x:hidden}
 
 <section id="setup" class="setup hidden">
 <div class="card">
-<div class="brand"><div class="mark" id="setupLogo"></div><div><b>Pacific VIP OS 9.1</b><small>Configuração inicial</small></div></div>
+<div class="brand"><div class="mark" id="setupLogo"></div><div><b>Pacific VIP OS 10.2.0</b><small>Configuração inicial</small></div></div>
 <div id="setupP1">
 <h2>Bem-vindo</h2>
 <p>Sistema operacional web com <strong>IA com voz</strong>, Command Palette, Kanban, cofre de senhas e mais.</p>
@@ -661,7 +661,7 @@ html,body{max-width:100%;overflow-x:hidden}
 
 <div id="desktop" class="desktop hidden">
 <header class="topbar">
-<div class="top-brand"><div class="mark" id="topLogo"></div><b>Pacific VIP</b><small>OS 9.1</small></div>
+<div class="top-brand"><div class="mark" id="topLogo"></div><b>Pacific VIP</b><small>OS 10.2.0</small></div>
 <div class="top-status">
 <div class="pill hide-sm" id="savePill"><span class="dot" id="saveDot"></span><span id="saveTxt">Salvo</span></div>
 <div class="pill hide-sm"><span class="dot" id="netDot"></span><span id="netTxt">Online</span></div>
@@ -674,7 +674,7 @@ html,body{max-width:100%;overflow-x:hidden}
 <main id="desktopArea" class="desktop-area"></main>
 <div class="widgets" id="widgets"></div>
 <section id="startMenu" class="start-menu hidden">
-<div class="start-head"><div><strong id="startUser">Usuário</strong><small>Pacific VIP OS 9.1</small></div><button id="powerBtn">⏻</button></div>
+<div class="start-head"><div><strong id="startUser">Usuário</strong><small>Pacific VIP OS 10.2.0</small></div><button id="powerBtn">⏻</button></div>
 <input id="searchApps" class="search" placeholder="Pesquisar...  (⌘K)">
 <div id="appGrid" class="app-grid"></div>
 <div class="start-bottom">
@@ -3175,7 +3175,7 @@ function enterDesktop(){
     Cloud.init().then(ok => { updateCloudUI(); }).catch(()=>{});
   } else updateCloudUI();
   toast('🤖 Pressione ⌘K ou Ctrl+K · Assistente: Ctrl+I', 'ai', 5000);
-  pushNotif('Bem-vindo!', 'Pacific VIP OS 9.1 iniciado com sucesso.', 'ok');
+  pushNotif('Bem-vindo!', 'Pacific VIP OS 10.2.0 iniciado com sucesso.', 'ok');
 }
 function updateClock(){ const c = $('#clock'); if(c) c.textContent = now(); }
 function updateNet(){
