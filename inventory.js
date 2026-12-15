@@ -87,10 +87,10 @@ function formatBytes(n=0) {
   if (!n) return '0 MB';
   const units=['B','KB','MB','GB']; let i=0,v=n;
   while(v>=1024&&i<units.length-1){v/=1024;i++;}
-  return \\`\\${v.toFixed(i===0?0:2)} \\${units[i]}\\`;
+  return \`\${v.toFixed(i===0?0:2)} \${units[i]}\`;
 }
 function message(text,error=false) {
-  $('message').innerHTML=text?\\`<div class="\\${error?'error':'notice'}">\\${esc(text)}</div>\\`:'';
+  $('message').innerHTML=text?\`<div class="\${error?'error':'notice'}">\${esc(text)}</div>\`:'';
 }
 async function api(body) {
   const {data,error}=await sb.functions.invoke('inventory-api',{body});
@@ -105,7 +105,7 @@ function sessionUI(session) {
   $('refresh').classList.toggle('hidden',!session);
   $('export').classList.toggle('hidden',!session);
   $('workspace').classList.toggle('hidden',!session);
-  $('status').textContent=session?\\`Conectado · \\${session.user.email||'Google'}\\`:'Não conectado';
+  $('status').textContent=session?\`Conectado · \${session.user.email||'Google'}\`:'Não conectado';
 }
 function allFiles() { return items.flatMap(x=>(x.software_files||[]).map(f=>({...f,software_name:x.name,software_id:x.id}))); }
 function allVersions() { return items.flatMap(x=>x.software_versions||[]); }
@@ -124,11 +124,11 @@ async function load() {
     const full=['full','admin'].includes(access?.access_level);
     $('license-panel').classList.remove('hidden');
     $('license-title').textContent=full?'Licença ativa · Acesso completo':'Licença vencida · Consulta e downloads preservados';
-    $('license-detail').textContent=access?.expires_at?\\`Plano \\${access.plan_code||'individual'} · Válida até \\${new Date(access.expires_at).toLocaleString('pt-BR')}\\`:'A licença desta conta não está ativa. Novos cadastros, arquivos e versões estão bloqueados.';
+    $('license-detail').textContent=access?.expires_at?\`Plano \${access.plan_code||'individual'} · Válida até \${new Date(access.expires_at).toLocaleString('pt-BR')}\`:'A licença desta conta não está ativa. Novos cadastros, arquivos e versões estão bloqueados.';
     $('add').classList.toggle('hidden',role!=='admin'||!full);
     $('export').classList.remove('hidden');
     updateStats(); render();
-    message(items.length?\\`\\${items.length} software(s) carregado(s).\\`:'Inventário conectado. Cadastre seu primeiro software.');
+    message(items.length?\`\${items.length} software(s) carregado(s).\`:'Inventário conectado. Cadastre seu primeiro software.');
   } catch(e) { message(e.message||'Falha ao carregar inventário.',true); }
 }
 function render() {
@@ -141,17 +141,17 @@ function render() {
   $('items').innerHTML=filtered.length?filtered.map(x=>{
     const fs=(x.software_files||[]).filter(f=>!f.deleted_at),vs=x.software_versions||[];
     const latest=vs.find(v=>v.version===x.current_version)||vs[0];
-    return \\`<article class="card">
-      <div class="inline"><span class="tag">\\${esc(x.category||'Sem categoria')}</span>\\${x.platform?\\`<span class="tag">\\${esc(x.platform)}</span>\\`:''}</div>
-      <h3>\\${esc(x.name)}</h3><p>\\${esc(x.description||'Sem descrição cadastrada.')}</p>
-      <div class="meta">Versão atual: <b>\\${esc(x.current_version||'Não informada')}</b><br>\\${fs.length} arquivo(s) · \\${vs.length} versão(ões)<br>Atualizado em \\${x.updated_at?new Date(x.updated_at).toLocaleDateString('pt-BR'):'—'}</div>
+    return \`<article class="card">
+      <div class="inline"><span class="tag">\${esc(x.category||'Sem categoria')}</span>\${x.platform?\`<span class="tag">\${esc(x.platform)}</span>\`:''}</div>
+      <h3>\${esc(x.name)}</h3><p>\${esc(x.description||'Sem descrição cadastrada.')}</p>
+      <div class="meta">Versão atual: <b>\${esc(x.current_version||'Não informada')}</b><br>\${fs.length} arquivo(s) · \${vs.length} versão(ões)<br>Atualizado em \${x.updated_at?new Date(x.updated_at).toLocaleDateString('pt-BR'):'—'}</div>
       <div class="card-actions">
-        <button class="btn secondary" data-action="files" data-id="\\${esc(x.id)}">Arquivos (\\${fs.length})</button>
-        <button class="btn secondary" data-action="versions" data-id="\\${esc(x.id)}">Versões</button>
-        <button class="btn secondary" data-action="history" data-id="\\${esc(x.id)}">Histórico</button>
-        \\${role==='admin'&&['full','admin'].includes(access?.access_level)?\\`<button class="btn secondary" data-action="new-version" data-id="\\${esc(x.id)}">＋ Nova versão</button><button class="btn ghost" data-action="edit" data-id="\\${esc(x.id)}">Editar</button>\\`:''}\\${role==='admin'?\\`<button class="btn secondary" data-action="archive" data-id="\\${esc(x.id)}">Arquivar</button><button class="btn danger" data-action="trash-software" data-id="\\${esc(x.id)}">Excluir software</button>\\`:''}
+        <button class="btn secondary" data-action="files" data-id="\${esc(x.id)}">Arquivos (\${fs.length})</button>
+        <button class="btn secondary" data-action="versions" data-id="\${esc(x.id)}">Versões</button>
+        <button class="btn secondary" data-action="history" data-id="\${esc(x.id)}">Histórico</button>
+        \${role==='admin'&&['full','admin'].includes(access?.access_level)?\`<button class="btn secondary" data-action="new-version" data-id="\${esc(x.id)}">＋ Nova versão</button><button class="btn ghost" data-action="edit" data-id="\${esc(x.id)}">Editar</button>\`:''}\${role==='admin'?\`<button class="btn secondary" data-action="archive" data-id="\${esc(x.id)}">Arquivar</button><button class="btn danger" data-action="trash-software" data-id="\${esc(x.id)}">Excluir software</button>\`:''}
       </div>
-    </article>\\`;
+    </article>\`;
   }).join(''):'<div class="empty">Nenhum software encontrado. Use “Novo software” para começar.</div>';
 }
 function openForm(record=null) {
@@ -168,7 +168,7 @@ function openForm(record=null) {
 }
 async function uploadFiles(softwareId,versionId,selected) {
   for(const file of selected) {
-    if(file.size>250*1024*1024) throw new Error(\\`O arquivo "\\${file.name}" excede o limite de 250 MB.\\`);
+    if(file.size>250*1024*1024) throw new Error(\`O arquivo "\${file.name}" excede o limite de 250 MB.\`);
     const prep=await api({action:'prepare-upload',software_id:softwareId,file_name:file.name,size_bytes:file.size});
     const {error}=await sb.storage.from('software-inventory').uploadToSignedUrl(
       prep.path,prep.token,file,{contentType:file.type||'application/octet-stream'}
@@ -217,44 +217,44 @@ async function downloadFile(fileId) {
 }
 function showFiles(item) {
   const fs=(item.software_files||[]).filter(f=>!f.deleted_at);
-  $('versions-title').textContent=\\`Arquivos · \\${item.name}\\`;
-  $('versions-content').innerHTML=fs.length?fs.map(f=>\\`
-    <div class="version-row"><b>\\${esc(f.original_name)}</b>
-      <div class="subtle">\\${formatBytes(f.size_bytes)} · \\${f.created_at?new Date(f.created_at).toLocaleString('pt-BR'):'—'}</div>
-      <div class="inline"><button class="btn secondary" data-file-download="\\${esc(f.id)}">Baixar</button>
-      \\${role==='admin'?\\`<button class="btn danger" data-file-delete="\\${esc(f.id)}">Enviar à Lixeira</button>\\`:''}</div>
-    </div>\\`).join(''):'<div class="empty">Nenhum arquivo cadastrado.</div>';
+  $('versions-title').textContent=\`Arquivos · \${item.name}\`;
+  $('versions-content').innerHTML=fs.length?fs.map(f=>\`
+    <div class="version-row"><b>\${esc(f.original_name)}</b>
+      <div class="subtle">\${formatBytes(f.size_bytes)} · \${f.created_at?new Date(f.created_at).toLocaleString('pt-BR'):'—'}</div>
+      <div class="inline"><button class="btn secondary" data-file-download="\${esc(f.id)}">Baixar</button>
+      \${role==='admin'?\`<button class="btn danger" data-file-delete="\${esc(f.id)}">Enviar à Lixeira</button>\`:''}</div>
+    </div>\`).join(''):'<div class="empty">Nenhum arquivo cadastrado.</div>';
   $('versions-modal').classList.add('show');
   $('versions-content').querySelectorAll('[data-file-download]').forEach(b=>b.onclick=()=>downloadFile(b.dataset.fileDownload));
   $('versions-content').querySelectorAll('[data-file-delete]').forEach(b=>b.onclick=()=>deleteFile(b.dataset.fileDelete));
 }
 function showVersions(item) {
   const vs=[...(item.software_versions||[])].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
-  $('versions-title').textContent=\\`Versões · \\${item.name}\\`;
+  $('versions-title').textContent=\`Versões · \${item.name}\`;
   $('versions-content').innerHTML=vs.length?vs.map(v=>{
     const vf=(item.software_files||[]).filter(f=>f.version_id===v.id);
-    return \\`<div class="version-row"><b>Versão \\${esc(v.version)}</b><div class="subtle">\\${v.created_at?new Date(v.created_at).toLocaleString('pt-BR'):'—'} · \\${vf.length} arquivo(s)</div><div>\\${esc(v.release_notes||'Sem notas de versão.')}</div></div>\\`;
+    return \`<div class="version-row"><b>Versão \${esc(v.version)}</b><div class="subtle">\${v.created_at?new Date(v.created_at).toLocaleString('pt-BR'):'—'} · \${vf.length} arquivo(s)</div><div>\${esc(v.release_notes||'Sem notas de versão.')}</div></div>\`;
   }).join(''):'<div class="empty">Nenhuma versão registrada.</div>';
   $('versions-modal').classList.add('show');
 }
 async function showHistory(item) {
   try {
     const result=await api({action:'history',software_id:item.id});
-    $('versions-title').textContent=\\`Histórico · \\${item.name}\\`;
-    $('versions-content').innerHTML=(result.events||[]).length?result.events.map(ev=>\\`
-      <div class="version-row"><b>\\${esc(ev.action)}</b><div class="subtle">\\${new Date(ev.created_at).toLocaleString('pt-BR')}</div><div>\\${esc(JSON.stringify(ev.details||{}))}</div></div>
-    \\`).join(''):'<div class="empty">Nenhuma operação registrada.</div>';
+    $('versions-title').textContent=\`Histórico · \${item.name}\`;
+    $('versions-content').innerHTML=(result.events||[]).length?result.events.map(ev=>\`
+      <div class="version-row"><b>\${esc(ev.action)}</b><div class="subtle">\${new Date(ev.created_at).toLocaleString('pt-BR')}</div><div>\${esc(JSON.stringify(ev.details||{}))}</div></div>
+    \`).join(''):'<div class="empty">Nenhuma operação registrada.</div>';
     $('versions-modal').classList.add('show');
   } catch(e) { message(e.message,true); }
 }
 async function createNewVersion(item) {
-  const version=prompt(\\`Informe a nova versão de "\\${item.name}":\\`,item.current_version||'1.0.1');
+  const version=prompt(\`Informe a nova versão de "\${item.name}":\`,item.current_version||'1.0.1');
   if(version===null)return;
   if(!version.trim())return message('Informe a identificação da versão.',true);
   const notes=prompt('Notas desta versão (opcional):','');
   if(notes===null)return;
   try {
-    message(\\`Registrando versão \\${version.trim()}...\\`);
+    message(\`Registrando versão \${version.trim()}...\`);
     const result=await api({action:'add-version',software_id:item.id,version:version.trim(),release_notes:notes.trim()});
     await load();
     const picker=document.createElement('input');picker.type='file';picker.multiple=true;
@@ -265,7 +265,7 @@ async function createNewVersion(item) {
       catch(e){message(e.message||'Falha ao enviar arquivos.',true);}
     };
     picker.click();
-    message(\\`Versão \\${version.trim()} registrada. Se desejar, selecione os arquivos desta versão.\\`);
+    message(\`Versão \${version.trim()} registrada. Se desejar, selecione os arquivos desta versão.\`);
   } catch(e) { message(e.message||'Falha ao registrar versão.',true); }
 }
 async function deleteFile(id) {
@@ -274,21 +274,21 @@ async function deleteFile(id) {
   catch(e){message(e.message,true);}
 }
 async function trashSoftware(item) {
-  if(!confirm(\\`Enviar "\\${item.name}" e seus arquivos para a Lixeira?\\`))return;
+  if(!confirm(\`Enviar "\${item.name}" e seus arquivos para a Lixeira?\`))return;
   try {await api({action:'trash-software',id:item.id});await load();message('Software enviado à Lixeira.');}
   catch(e){message(e.message,true);}
 }
 async function showTrash(){
   try{const r=await api({action:'trash-list'});const rows=r.items||[];
     $('items').classList.add('hidden');$('trash-area').classList.remove('hidden');
-    $('trash-items').innerHTML=rows.length?rows.map(x=>\\`<article class="card"><h3>\\${esc(x.name||x.original_name||'Item')}</h3><div class="meta">\\${x.kind==='software'?'Software':'Arquivo'} · Excluído \\${x.deleted_at?new Date(x.deleted_at).toLocaleString('pt-BR'):'—'} · Expira \\${x.purge_at?new Date(x.purge_at).toLocaleDateString('pt-BR'):'—'}</div><div class="card-actions"><button class="btn secondary" data-restore="\\${esc(x.id)}" data-kind="\\${esc(x.kind)}">Restaurar</button><button class="btn danger" data-purge="\\${esc(x.id)}" data-kind="\\${esc(x.kind)}">Excluir permanentemente</button></div></article>\\`).join(''):'<div class="empty">A Lixeira está vazia.</div>';
+    $('trash-items').innerHTML=rows.length?rows.map(x=>\`<article class="card"><h3>\${esc(x.name||x.original_name||'Item')}</h3><div class="meta">\${x.kind==='software'?'Software':'Arquivo'} · Excluído \${x.deleted_at?new Date(x.deleted_at).toLocaleString('pt-BR'):'—'} · Expira \${x.purge_at?new Date(x.purge_at).toLocaleDateString('pt-BR'):'—'}</div><div class="card-actions"><button class="btn secondary" data-restore="\${esc(x.id)}" data-kind="\${esc(x.kind)}">Restaurar</button><button class="btn danger" data-purge="\${esc(x.id)}" data-kind="\${esc(x.kind)}">Excluir permanentemente</button></div></article>\`).join(''):'<div class="empty">A Lixeira está vazia.</div>';
     $('trash-items').querySelectorAll('[data-restore]').forEach(b=>b.onclick=async()=>{if(!confirm('Restaurar este item?'))return;try{await api({action:'restore-trash',id:b.dataset.restore,kind:b.dataset.kind});await load();await showTrash();}catch(e){message(e.message,true);}});
     $('trash-items').querySelectorAll('[data-purge]').forEach(b=>b.onclick=async()=>{if(!confirm('A exclusão permanente não poderá ser desfeita. Continuar?'))return;if(!confirm('Confirma novamente?'))return;try{await api({action:'purge-trash',id:b.dataset.purge,kind:b.dataset.kind});await showTrash();}catch(e){message(e.message,true);}});
   }catch(e){message(e.message,true);}
 }
 function hideTrash(){$('trash-area').classList.add('hidden');$('items').classList.remove('hidden');}
 async function archiveSoftware(item) {
-  if(!confirm(\\`Arquivar "\\${item.name}"? O registro e os arquivos serão preservados.\\`))return;
+  if(!confirm(\`Arquivar "\${item.name}"? O registro e os arquivos serão preservados.\`))return;
   try {await api({action:'archive',id:item.id});await load();message('Software arquivado.');}
   catch(e){message(e.message,true);}
 }
@@ -317,7 +317,7 @@ $('close').onclick=$('cancel').onclick=()=>$('modal').classList.remove('show');
 $('versions-close').onclick=()=>$('versions-modal').classList.remove('show');
 $('search').oninput=render;$('category-filter').onchange=render;
 $('files').onchange=()=>{
-  $('filelist').innerHTML=[...$('files').files].map(f=>\\`<div class="file">\\${esc(f.name)} · \\${formatBytes(f.size)}</div>\\`).join('');
+  $('filelist').innerHTML=[...$('files').files].map(f=>\`<div class="file">\${esc(f.name)} · \${formatBytes(f.size)}</div>\`).join('');
   if(!$('name').value&&$('files').files[0]&&!$('record-id').value)
     $('name').value=$('files').files[0].name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ');
 };
@@ -326,7 +326,7 @@ $('export').onclick=()=>{
     x.name,x.description||'',x.category||'',x.platform||'',x.current_version||'',
     (x.software_files||[]).length,(x.software_versions||[]).length
   ])];
-  const csv=rows.map(r=>r.map(v=>\\`"\\${String(v??'').replace(/"/g,'""')}"\\`).join(';')).join('\r\n');
+  const csv=rows.map(r=>r.map(v=>\`"\${String(v??'').replace(/"/g,'""')}"\`).join(';')).join('\r\n');
   const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});
   const url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download='inventario-lima-virtual.csv';a.click();URL.revokeObjectURL(url);
